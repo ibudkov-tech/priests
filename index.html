@@ -1,0 +1,1706 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Пастыри — Священнослужители Калачевской епархии</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --parchment:#f0e6cc;
+  --parchment-alt:#e8dab8;
+  --ink:#1a1208;
+  --ink-mid:#3d2f18;
+  --ink-light:#5a4830;
+  --crimson:#7a1515;
+  --gold:#c9a84c;
+  --gold-dark:#8b6914;
+  --hero:#0d0b08;
+  --dark:#141108;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Cormorant Garamond',Georgia,serif;background:var(--parchment);color:var(--ink);line-height:1.75;font-size:18px}
+
+/* ── HERO ── */
+.hero{background:var(--hero);min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:100px 40px 120px;position:relative;overflow:hidden}
+.hero::before{content:'✛';position:absolute;font-size:700px;color:rgba(201,168,76,.025);pointer-events:none;top:50%;left:50%;transform:translate(-50%,-50%);line-height:1}
+.hero-eyebrow{font-size:11px;letter-spacing:6px;text-transform:uppercase;color:rgba(201,168,76,.85);font-weight:300;margin-bottom:48px}
+.hero-title{font-family:'Playfair Display',serif;font-size:clamp(72px,12vw,140px);font-weight:400;color:var(--parchment);line-height:.95;letter-spacing:4px;margin-bottom:40px}
+.hero-subtitle{font-size:clamp(16px,2.4vw,28px);letter-spacing:.5px;color:rgba(240,230,204,.4);font-weight:300;max-width:820px;line-height:1.5;margin-bottom:44px}
+.hero-rule{display:flex;align-items:center;gap:20px;margin-bottom:40px}
+.hero-rule::before,.hero-rule::after{content:'';flex:1;max-width:120px;height:1px}
+.hero-rule::before{background:linear-gradient(to right,transparent,rgba(201,168,76,.35))}
+.hero-rule::after{background:linear-gradient(to left,transparent,rgba(201,168,76,.35))}
+.hero-rule span{color:var(--gold);font-size:20px;letter-spacing:10px}
+.hero-quote{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(17px,2.5vw,22px);color:rgba(240,230,204,.65);max-width:500px;line-height:1.6;margin-bottom:16px}
+.hero-quote-cite{font-size:11px;letter-spacing:5px;text-transform:uppercase;color:rgba(201,168,76,.75);font-weight:300}
+.hero-arrow{position:absolute;bottom:44px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px}
+.hero-arrow span{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:rgba(201,168,76,.7);font-weight:300}
+.hero-arrow::after{content:'';display:block;width:1px;height:48px;background:linear-gradient(to bottom,rgba(201,168,76,.7),transparent)}
+
+/* ── EPIGRAPH ── */
+.epigraph{background:var(--dark);padding:70px 40px;text-align:center}
+.epigraph blockquote{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(18px,2.5vw,26px);color:var(--parchment);max-width:640px;margin:0 auto 18px;line-height:1.5}
+.epigraph cite{font-size:12px;letter-spacing:4px;text-transform:uppercase;color:rgba(201,168,76,.4);font-style:normal;font-weight:300}
+
+/* ── INTRO ── */
+.intro{background:var(--parchment);padding:80px 40px;text-align:center;border-bottom:1px solid rgba(139,105,20,.18)}
+.intro-inner{max-width:680px;margin:0 auto}
+.section-ornament{font-size:22px;color:var(--gold);letter-spacing:16px;margin-bottom:28px;opacity:.6}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(26px,4vw,40px);font-weight:400;color:var(--ink);line-height:1.2;margin-bottom:28px}
+.section-text{font-size:18px;line-height:1.85;color:var(--ink-mid)}
+
+/* ── PRIEST SECTIONS ── */
+.priests{background:var(--parchment-alt)}
+.priest{padding:88px 48px;border-bottom:1px solid rgba(139,105,20,.12)}
+.priest:nth-child(odd){background:var(--parchment)}
+.priest:nth-child(even){background:var(--parchment-alt)}
+.priest-inner{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:300px 1fr;gap:64px;align-items:start}
+.priest:nth-child(even) .priest-inner{grid-template-columns:1fr 300px}
+.priest:nth-child(even) .priest-photo-col{order:2}
+.priest:nth-child(even) .priest-bio-col{order:1}
+
+/* ── CIRCULAR PHOTO ── */
+.priest-photo-col{position:sticky;top:48px;display:flex;flex-direction:column;align-items:center}
+.photo-circle{width:260px;height:260px;border-radius:50%;overflow:hidden;border:2px solid rgba(201,168,76,.5);box-shadow:0 0 0 8px rgba(201,168,76,.07),0 0 0 16px rgba(201,168,76,.03),0 16px 48px rgba(26,18,8,.2)}
+.photo-circle img{width:100%;height:100%;object-fit:cover;object-position:center 15%;filter:sepia(12%) contrast(1.06) brightness(.98);display:block}
+.photo-placeholder{width:100%;height:100%;background:#d4b47a;display:flex;align-items:center;justify-content:center;position:relative}
+.photo-placeholder img{position:absolute;width:115%;height:115%;top:-5%;left:-8%;object-fit:contain;filter:brightness(0.25) sepia(0.5)}
+.photo-years{margin-top:18px;font-size:14px;letter-spacing:.3px;color:var(--ink-light);opacity:.6;font-weight:300;text-align:center;line-height:1.45}
+
+/* ── BIO COLUMN ── */
+.priest-num{font-size:11px;letter-spacing:5px;text-transform:uppercase;color:var(--gold-dark);opacity:.6;margin-bottom:16px;font-weight:300}
+.priest-name{font-family:'Playfair Display',serif;font-size:clamp(26px,3vw,36px);font-weight:700;color:var(--ink);line-height:1.12;margin-bottom:6px;hyphens:auto}
+.priest-lifespan{font-style:italic;font-size:16px;color:var(--crimson);letter-spacing:.5px;margin-bottom:22px}
+.divider{width:44px;height:1px;background:var(--gold);margin-bottom:22px}
+.priest-meta{margin-bottom:28px}
+.meta-places-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gold-dark);font-weight:600;line-height:1.5;margin-bottom:5px}
+.meta-places-sub{font-size:10px;letter-spacing:.5px;text-transform:none;color:var(--gold-dark);font-weight:400;opacity:.75;display:block}
+.meta-places-text{font-size:14px;color:var(--ink-mid);opacity:.72;line-height:1.6}
+.priest-text{font-size:17.5px;line-height:1.85;color:#2a1f12}
+.priest-text p{margin-bottom:14px}
+.priest-text p:last-child{margin-bottom:0}
+
+/* ── FOOTNOTE REF ── */
+.fn{font-size:10px;color:var(--gold-dark);cursor:pointer;padding:0 2px;vertical-align:super;line-height:0;font-style:normal;font-family:'Cormorant Garamond',serif;border-bottom:1px dotted rgba(139,105,20,.4);transition:color .15s,border-color .15s}
+.fn:hover{color:var(--crimson);border-color:rgba(122,21,21,.5)}
+.fn.active{color:var(--crimson)}
+.rehab{margin-top:24px;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--ink-light);opacity:.42;font-weight:300}
+
+/* ── FOOTNOTE POPUP ── */
+.fn-popup{position:fixed;z-index:9999;background:#1c1610;border:1px solid rgba(201,168,76,.28);color:#e0d5be;padding:14px 32px 16px 18px;max-width:340px;font-family:'Cormorant Garamond',serif;font-size:14.5px;line-height:1.65;box-shadow:0 8px 32px rgba(0,0,0,.5),0 2px 8px rgba(0,0,0,.3);pointer-events:none;opacity:0;transform:translateY(-4px);transition:opacity .18s,transform .18s}
+.fn-popup.show{opacity:1;transform:translateY(0);pointer-events:auto}
+.fn-popup-num{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);opacity:.6;margin-bottom:6px;font-weight:300}
+.fn-popup-close{position:absolute;top:8px;right:10px;cursor:pointer;color:rgba(201,168,76,.5);font-size:16px;line-height:1;background:none;border:none;font-family:inherit;padding:2px 4px}
+.fn-popup-close:hover{color:rgba(201,168,76,.9)}
+
+/* ── FOOTER ── */
+footer{background:var(--hero);padding:72px 40px 64px;text-align:center}
+.footer-cross{font-size:36px;color:rgba(201,168,76,.3);margin-bottom:28px}
+.footer-text{font-size:14px;line-height:1.95;color:rgba(240,230,204,.65);letter-spacing:1px}
+.footer-ornament{margin-top:36px;font-size:16px;color:rgba(201,168,76,.15);letter-spacing:14px}
+
+/* ── SIDEBAR NAV (desktop) ── */
+.nav-sidebar{
+  position:fixed;
+  left:20px;
+  top:50%;
+  transform:translateY(-50%);
+  z-index:300;
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+  max-height:80vh;
+  overflow-y:auto;
+  padding:4px 0;
+}
+.nav-sidebar::-webkit-scrollbar{width:2px}
+.nav-sidebar::-webkit-scrollbar-thumb{background:rgba(201,168,76,.2)}
+.nav-sidebar-item{
+  font-family:'Cormorant Garamond',serif;
+  font-size:14px;
+  letter-spacing:.5px;
+  color:rgba(26,18,8,.3);
+  text-decoration:none;
+  display:block;
+  padding:3px 0 3px 10px;
+  border-left:1px solid transparent;
+  line-height:1.35;
+  transition:color .2s,border-color .2s;
+  max-width:150px;
+}
+.nav-sidebar-item:hover{color:var(--ink-mid);border-left-color:rgba(139,105,20,.3)}
+.nav-sidebar-item.active{color:var(--gold-dark);border-left-color:var(--gold);font-weight:600}
+.nav-initials{opacity:.6;font-size:13px;letter-spacing:.3px}
+.nav-sidebar.hidden{opacity:0;pointer-events:none}
+
+/* ── MOBILE NAV BUTTON ── */
+.nav-mobile-btn{
+  position:fixed;
+  bottom:28px;
+  right:28px;
+  width:46px;
+  height:46px;
+  background:var(--dark);
+  border:1px solid rgba(201,168,76,.3);
+  border-radius:50%;
+  color:var(--gold);
+  font-size:18px;
+  cursor:pointer;
+  z-index:300;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 4px 20px rgba(0,0,0,.4);
+  transition:border-color .2s;
+}
+.nav-mobile-btn:hover{border-color:rgba(201,168,76,.7)}
+
+/* ── MOBILE DRAWER ── */
+.nav-overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(13,11,8,.65);
+  z-index:400;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .25s;
+}
+.nav-drawer{
+  position:fixed;
+  top:0;right:0;
+  width:min(88vw,280px);
+  height:100vh;
+  background:#1c1610;
+  border-left:1px solid rgba(201,168,76,.18);
+  z-index:401;
+  padding:48px 28px 40px;
+  transform:translateX(100%);
+  transition:transform .3s ease;
+  overflow-y:auto;
+  display:flex;
+  flex-direction:column;
+}
+.nav-open .nav-overlay{opacity:1;pointer-events:auto}
+.nav-open .nav-drawer{transform:translateX(0)}
+.nav-drawer-close{
+  position:absolute;
+  top:16px;right:18px;
+  background:none;border:none;
+  color:rgba(201,168,76,.4);
+  font-size:22px;cursor:pointer;
+  font-family:inherit;padding:4px 8px;
+  line-height:1;
+}
+.nav-drawer-close:hover{color:rgba(201,168,76,.9)}
+.nav-drawer-title{
+  font-size:10px;
+  letter-spacing:4px;
+  text-transform:uppercase;
+  color:rgba(201,168,76,.45);
+  margin-bottom:24px;
+  font-weight:300;
+}
+.nav-drawer-list{list-style:none;display:flex;flex-direction:column;gap:2px}
+.nav-drawer-link{
+  display:block;
+  font-family:'Cormorant Garamond',serif;
+  font-size:16px;
+  color:rgba(240,230,204,.55);
+  text-decoration:none;
+  padding:7px 0 7px 12px;
+  border-left:1px solid transparent;
+  line-height:1.3;
+  transition:color .2s,border-color .2s;
+}
+.nav-drawer-link span{display:block;font-size:12px;opacity:.55;letter-spacing:.3px}
+.nav-drawer-link:hover,.nav-drawer-link.active{color:var(--gold);border-left-color:var(--gold)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:800px){
+  .priest-inner,.priest:nth-child(even) .priest-inner{grid-template-columns:1fr;gap:36px}
+  .priest:nth-child(even) .priest-photo-col,.priest:nth-child(even) .priest-bio-col{order:unset}
+  .priest-photo-col{position:static}
+  .priest{padding:56px 24px}
+  .hero{padding:80px 24px 100px}
+  .fn-popup{max-width:calc(100vw - 16px)}
+  .nav-sidebar{display:none}
+  .nav-mobile-btn{display:flex}
+}
+@media(min-width:801px){
+  .nav-mobile-btn,.nav-overlay,.nav-drawer{display:none!important}
+}
+
+/* ── FOOTNOTE BOTTOM SHEET (mobile) ── */
+.fn-sheet-overlay{display:none;position:fixed;inset:0;background:rgba(13,11,8,.55);z-index:400}
+.fn-sheet-overlay.active{display:block}
+.fn-sheet{position:fixed;bottom:0;left:0;right:0;background:#1c1610;border-top:1px solid rgba(201,168,76,.25);border-radius:16px 16px 0 0;padding:16px 22px 40px;z-index:401;max-height:58vh;overflow-y:auto;animation:sheetUp .28s cubic-bezier(.32,.72,0,1)}
+@keyframes sheetUp{from{transform:translateY(100%)}to{transform:none}}
+.fn-sheet-grip{display:flex;justify-content:center;margin-bottom:16px}
+.fn-sheet-grip::before{content:'';width:40px;height:4px;background:rgba(201,168,76,.25);border-radius:2px}
+.fn-sheet-num{font-family:'Cormorant Garamond',serif;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);opacity:.7;margin-bottom:10px}
+.fn-sheet-text{font-family:'Cormorant Garamond',serif;font-size:16px;color:#e0d5be;line-height:1.65}
+</style>
+</head>
+<body>
+
+<!-- Desktop sidebar -->
+<nav class="nav-sidebar" aria-label="Оглавление">
+  <a class="nav-sidebar-item" href="#priest-1">Александровский <span class="nav-initials">П.Г.</span></a>
+  <a class="nav-sidebar-item" href="#priest-2">Богородицкий <span class="nav-initials">К.Н.</span></a>
+  <a class="nav-sidebar-item" href="#priest-3">Ваулин <span class="nav-initials">И.Г.</span></a>
+  <a class="nav-sidebar-item" href="#priest-4">Гвоздев <span class="nav-initials">Г.И.</span></a>
+  <a class="nav-sidebar-item" href="#priest-5">Добронравов <span class="nav-initials">А.А.</span></a>
+  <a class="nav-sidebar-item" href="#priest-6">Кархалев <span class="nav-initials">М.А.</span></a>
+  <a class="nav-sidebar-item" href="#priest-7">Крестовоздвиженский <span class="nav-initials">С.В.</span></a>
+  <a class="nav-sidebar-item" href="#priest-8">Кудинов <span class="nav-initials">С.П.</span></a>
+  <a class="nav-sidebar-item" href="#priest-9">Мирандов <span class="nav-initials">В.Ф.</span></a>
+  <a class="nav-sidebar-item" href="#priest-10">Михайлов <span class="nav-initials">А.Н.</span></a>
+  <a class="nav-sidebar-item" href="#priest-11">Орлов <span class="nav-initials">И.В.</span></a>
+  <a class="nav-sidebar-item" href="#priest-12">Повитухин <span class="nav-initials">Н.Т.</span></a>
+  <a class="nav-sidebar-item" href="#priest-13">Рождественский <span class="nav-initials">В.В.</span></a>
+  <a class="nav-sidebar-item" href="#priest-14">Саблин <span class="nav-initials">Е.Н.</span></a>
+  <a class="nav-sidebar-item" href="#priest-15">Соколов <span class="nav-initials">И.А.</span></a>
+  <a class="nav-sidebar-item" href="#priest-16">Стефановский <span class="nav-initials">Д.А.</span></a>
+  <a class="nav-sidebar-item" href="#priest-17">Черняев <span class="nav-initials">И.П.</span></a>
+  <a class="nav-sidebar-item" href="#priest-18">Ширшаев <span class="nav-initials">М.И.</span></a>
+  <a class="nav-sidebar-item" href="#priest-19">Ялынычев <span class="nav-initials">Д.А.</span></a>
+</nav>
+
+<!-- Mobile overlay -->
+<div class="nav-overlay" id="navOverlay"></div>
+
+<!-- Mobile drawer -->
+<aside class="nav-drawer" id="navDrawer" aria-label="Оглавление">
+  <button class="nav-drawer-close" id="navDrawerClose" aria-label="Закрыть">✕</button>
+  <p class="nav-drawer-title">Пастыри</p>
+  <ul class="nav-drawer-list">
+    <li><a class="nav-drawer-link" href="#priest-1">Александровский<span>Павел Георгиевич</span></a></li>
+    <li><a class="nav-drawer-link" href="#priest-2">Богородицкий<span>Константин Николаевич</span></a></li>
+    <li><a class="nav-drawer-link" href="#priest-3">Ваулин<span>Иосиф Григорьевич</span></a></li>
+    <li><a class="nav-drawer-link" href="#priest-4">Гвоздев<span>Григорий Ильич</span></a></li>
+    <li><a class="nav-drawer-link" href="#priest-5">Добронравов<span>Алексей Александрович</span></a></li>
+    <li><a class="nav-drawer-link" href="#priest-6">Кархалев<span>Михаил Александрович</span></a></li>
+    <li><a class="nav-drawer-link" href="#priest-7">Крестовоздвиженский<span>Сергей Васильевич</span></a></li>
+    <li><a class="nav-drawer-link" href="#priest-8">Кудинов<span>Стефан Петрович</span></a></li>
+    <li><a class="nav-drawer-link" href="#priest-9">Мирандов<span>Василий Феодорович</span></a></li>
+    <li><a class="nav-drawer-link" href="#priest-10">Михайлов<span>Александр Николаевич</span></a></li>
+    <li><a class="nav-drawer-link" href="#priest-11">Орлов<span>Иоанн Васильевич</span></a></li>
+    <li><a class="nav-drawer-link" href="#priest-12">Повитухин<span>Никита Терентьевич</span></a></li>
+    <li><a class="nav-drawer-link" href="#priest-13">Рождественский<span>Виссарион Васильевич</span></a></li>
+    <li><a class="nav-drawer-link" href="#priest-14">Саблин<span>Евфимий Никитич</span></a></li>
+    <li><a class="nav-drawer-link" href="#priest-15">Соколов<span>Иоанн Алексеевич</span></a></li>
+    <li><a class="nav-drawer-link" href="#priest-16">Стефановский<span>Дмитрий Андреевич</span></a></li>
+    <li><a class="nav-drawer-link" href="#priest-17">Черняев<span>Иоанн Петрович</span></a></li>
+    <li><a class="nav-drawer-link" href="#priest-18">Ширшаев<span>Михаил Иоакимович</span></a></li>
+    <li><a class="nav-drawer-link" href="#priest-19">Ялынычев<span>Дмитрий Андреевич</span></a></li>
+  </ul>
+</aside>
+
+<!-- Mobile nav button -->
+<button class="nav-mobile-btn" id="navBtn" aria-label="Открыть оглавление">
+  <svg width="18" height="14" viewBox="0 0 18 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <line x1="0" y1="1" x2="18" y2="1" stroke="currentColor" stroke-width="1.5"/>
+    <line x1="0" y1="7" x2="18" y2="7" stroke="currentColor" stroke-width="1.5"/>
+    <line x1="0" y1="13" x2="18" y2="13" stroke="currentColor" stroke-width="1.5"/>
+  </svg>
+</button>
+
+<section class="hero">
+  <p class="hero-eyebrow">Калачевская епархия · Волгоградская митрополия</p>
+  <h1 class="hero-title">Пастыри</h1>
+  <p class="hero-subtitle">Не канонизированные священнослужители, принявшие насильственную смерть или погибшие в лагерях</p>
+  <div class="hero-rule"><span>✦ ✦ ✦</span></div>
+  <p class="hero-quote">«Будь верен до смерти, и дам тебе венец жизни»</p>
+  <p class="hero-quote-cite">Откровение, 2:10</p>
+  <div class="hero-arrow"><span>далее</span></div>
+</section>
+
+<div class="priests">
+
+<!-- ════════════════ I. АЛЕКСАНДРОВСКИЙ ════════════════ -->
+<section class="priest" id="priest-1">
+<div class="priest-inner">
+  <div class="priest-photo-col">
+    <div class="photo-circle"><img src="Александровский%20Павел.png" alt="Александровский Павел Георгиевич"></div>
+    <p class="photo-years">Александровский<br>Павел Георгиевич</p>
+  </div>
+  <div class="priest-bio-col">
+    <p class="priest-num">I · Священник</p>
+    <h2 class="priest-name">Александровский<br>Павел Георгиевич</h2>
+    <p class="priest-lifespan">Годы жизни: 12.06.1874–10.03.1938</p>
+    <div class="divider"></div>
+    <div class="priest-meta">
+      <p class="meta-places-label">Места служений<span class="meta-places-sub">(в границах Калачевской епархии Волгоградской области):</span></p>
+      <p class="meta-places-text">село Слободка Царевского уезда (Покровская церковь);<br>село Заплавное Ленинского уезда (Покровская церковь).</p>
+    </div>
+    <div class="priest-text">
+      <p>12.06.1874 родился в селе Гладышево Тамбовской губернии в семье бедного дьякона. В этой многодетной семье было 9 выживших детей, и поэтому в семье не могли всем детям дать должное образование, отчего Павла воспитывал его дядя — священник Началовской церкви в Астраханском уезде Астраханской губернии Аристарх Феодорович Виноградов, сыгравший важную роль в помощи и поддержке Павла при поступлении того в Астраханскую духовную семинарию.</p>
+      <p>1895 г. окончил Астраханскую духовную семинарию по 2-му разряду.<sup class="fn" data-p="1" data-n="1">1</sup></p>
+      <p>03.08.1895 определен окончивший курс Астраханской духовной семинарии Павел Александровский на диаконскую вакансию к Болхунской Дмитриевской церкви.<sup class="fn" data-p="1" data-n="2">2</sup> (Назначение отменено.)</p>
+      <p>10.10.1895 определен окончивший курс Астраханской духовной семинарии Павел Александровский псаломщиком к Казанской церкви села Пришиба Царевского уезда<sup class="fn" data-p="1" data-n="3">3</sup> (ныне г. Ленинск Волгоградской области).</p>
+      <p>11.04.1896 предоставлено диаконское место при Николаевской церкви слободы Капустин Яр псаломщику Пришибинской Казанской церкви.<sup class="fn" data-p="1" data-n="4">4</sup></p>
+      <p>18.08.1896 рукоположен во диакона к Капустиноярской Николаевской церкви.<sup class="fn" data-p="1" data-n="5">5</sup></p>
+      <p>06.05.1898 определен диакон Капустиноярской Николаевской церкви Царевского уезда на вакансию священника Покровской церкви села Слободки того же уезда.<sup class="fn" data-p="1" data-n="6">6</sup></p>
+      <p>1897/1898 учебный год — учитель 2-го класса Капустиноярской церковно-приходской школы.<sup class="fn" data-p="1" data-n="7">7</sup></p>
+      <p>21.09.1899 перемещен священник села Слободки Царевского уезда в село Пологое-Займище того же уезда.<sup class="fn" data-p="1" data-n="8">8</sup></p>
+      <p>24.10.1899 утвержден в должности законоучителя Полого-Займищенского сельского училища Царевского уезда.<sup class="fn" data-p="1" data-n="9">9</sup></p>
+      <p>28.01.1902 награжден набедренником священник села Пологого Займища Царевского уезда.<sup class="fn" data-p="1" data-n="10">10</sup></p>
+      <p>24.03.1905 преподано Архипастырское благословение Полого-Займищенскому сельскому обществу, председателю комиссии по содержанию храма в названном селе священнику Павлу Александровскому и членам означенной комиссии за их усердие к храму Божию.<sup class="fn" data-p="1" data-n="11">11</sup></p>
+      <p>14.03.1906 награжден скуфьей.<sup class="fn" data-p="1" data-n="12">12</sup></p>
+      <p>22.08.1908 перемещен согласно прошению на священническую вакансию к Троицкой церкви слободы Капустин Яр Царевского уезда священник села Пологого Займища того же уезда.<sup class="fn" data-p="1" data-n="13">13</sup></p>
+      <p>1908, декабрь — избран духовным следователем 1-го округа Царевского уезда.<sup class="fn" data-p="1" data-n="14">14</sup></p>
+      <p>27.01.1910 назначен на должность благочинного 1-го округа Царевского уезда с перемещением согласно прошению на священническую вакансию к Пристанской Петро-Павловской церкви слободы Владимировки.<sup class="fn" data-p="1" data-n="15">15</sup></p>
+      <p>1911 г. — благочинный 1-го округа Царевского уезда, настоятель Петро-Павловской церкви слободы Владимировки Царевского уезда, заведующий и законоучитель Петро-Павловских мужской и женской церковно-приходских школ слободы Владимировки.<sup class="fn" data-p="1" data-n="16">16</sup></p>
+      <p>02.09.1911 утвержден в должности законоучителя одноклассного училища в поселке Шумиловке Царевского уезда.<sup class="fn" data-p="1" data-n="17">17</sup></p>
+      <p>14.03.1912 награжден камилавкой.<sup class="fn" data-p="1" data-n="18">18</sup></p>
+      <p>1912/1916 — законоучитель Шумиловского (Петропавловского двухкомплектного) министерского училища, благочинный 1-го округа Царевского уезда, настоятель Петро-Павловской церкви слободы Владимировки Царевского уезда, заведующий и законоучитель Петро-Павловских мужской и женской церковно-приходских школ слободы Владимировки, заведующий и законоучитель Шумиловских мужской и женской церковно-приходских школ.<sup class="fn" data-p="1" data-n="19">19</sup></p>
+      <p>07.07.1915 утвержден в звании депутата на епархиальный съезд духовенства и церковных старост от 1-го округа Царевского уезда.<sup class="fn" data-p="1" data-n="20">20</sup></p>
+      <p>28.02.1916 перемещен согласно прошению к Покровской церкви г. Астрахани благочинный 1-го округа Царевского уезда священник Петро-Павловской церкви на пристани слободы Владимировки.<sup class="fn" data-p="1" data-n="21">21</sup></p>
+      <p>17.06.1916 утвержден в звании депутата на епархиальный съезд духовенства и церковных старост от 1-го округа города Астрахани.<sup class="fn" data-p="1" data-n="22">22</sup></p>
+      <p>11.07.1916 назначен на должность благочинного 1-го округа Астраханского уезда.<sup class="fn" data-p="1" data-n="23">23</sup></p>
+      <p>19.09.1916 утвержден в должности законоучителя 5-го женского училища г. Астрахани.<sup class="fn" data-p="1" data-n="24">24</sup></p>
+      <p>06/19.04.1918 награжден наперсным крестом.<sup class="fn" data-p="1" data-n="25">25</sup></p>
+      <p>1920–1922 гг. — проходил по делу «об обновлении икон»<sup class="fn" data-p="1" data-n="32">32</sup> как священник-настоятель Заплавинской Покровской церкви и благочинный 2-го округа Ленинского уезда Царицынской губернии.</p>
+      <p>1922–1934 гг. — служба в различных храмах г. Царицына (с 1925 г. — Сталинграда).<sup class="fn" data-p="1" data-n="26">26</sup></p>
+      <p>1933, ноябрь — повторно арестован за антисоветскую агитацию в Алексеевской кладбищенской церкви Сталинграда, но отпущен из-за недостатка доказательств.<sup class="fn" data-p="1" data-n="27">27</sup></p>
+      <p>1934 г. — снова оказывается в Астрахани и становится настоятелем Князь-Владимирского храма.<sup class="fn" data-p="1" data-n="28">28</sup></p>
+      <p>1937 г. — из-за захвата обновленцами всех храмов в Астрахани — служил в единственном «сергиевском» храме Астрахани — Покровском.<sup class="fn" data-p="1" data-n="29">29</sup></p>
+      <p>05.02.1938 арестован по обвинению в антисоветской деятельности.<sup class="fn" data-p="1" data-n="30">30</sup> Проживал в Астрахани, служил священником.</p>
+      <p>14.02.1938 приговорен Тройкой при УНКВД Сталинградской области к высшей мере наказания — расстрелу.</p>
+      <p>10 марта 1938 года в 18.00 минут о. Павел Александровский был расстрелян. Казнь происходила где-то в районе города Сталинграда, хотя ходили слухи и о том, что он вместе с другими священнослужителями был погружен на баржу и утоплен в главном банке реки Волги ниже Трусовского района г. Астрахани.</p>
+      <p>14.06.1958 постановлением Астраханского областного суда о. Павел Александровский был реабилитирован.<sup class="fn" data-p="1" data-n="31">31</sup></p>
+      <p>По свидетельствам знавших его людей, о. Павел был человеком глубоко верующим, сдержанным и мягким в общении. Прихожане его любили. В беседах он касался лишь религиозных или церковных дел, политических тем намеренно избегал и никаких антисоветских высказываний не допускал. В условиях острого противостояния между сторонниками патриаршей церкви и обновленцами держался спокойно, старался не давать поводов для осложнений — и когда обновленцы захватили храмы, без сопротивления перешёл в Покровскую церковь.</p>
+    </div>
+  </div>
+</div>
+</section>
+<!-- ════════════════ II. БОГОРОДИЦКИЙ ════════════════ -->
+<section class="priest" id="priest-2">
+<div class="priest-inner">
+  <div class="priest-photo-col">
+    <div class="photo-circle"><div class="photo-placeholder"><img src="priest_icon.svg"></div></div>
+    <p class="photo-years">Богородицкий<br>Константин Николаевич</p>
+  </div>
+  <div class="priest-bio-col">
+    <p class="priest-num">II · Священник</p>
+    <h2 class="priest-name">Богородицкий<br>Константин Николаевич</h2>
+    <p class="priest-lifespan">Годы жизни: 1868–1941?</p>
+    <div class="divider"></div>
+    <div class="priest-meta">
+      <p class="meta-places-label">Места служений<span class="meta-places-sub">(в границах Калачевской епархии Волгоградской области):</span></p>
+      <p class="meta-places-text">село Светлый Яр Черноярского уезда (Николаевская церковь);<br>село Верхне-Ахтубинское Царевского уезда (Николаевская церковь);<br>хутор Букатин Царевского уезда (Николаевская церковь).</p>
+    </div>
+    <div class="priest-text">
+      <p>1868 г. родился в семье псаломщика (диакона с 21.09.1886, уволенного за штат 05.04.1908 и находившегося на псаломщических должностях с июня 1894 г. по апрель 1908 г., затем с июня 1916 г. по январь 1917 г. опять заштатного диакона на псаломщической должности) Николая Богородицкого (†22.01.1917), происхождением из Воронежской губернии. Родился в с. Лебяжье Астраханского уезда.</p>
+      <p>1883 г. окончил Астраханское духовное училище по 2-му разряду.</p>
+      <p>1890 г. окончил курс наук Астраханской духовной семинарии по 2-му разряду.<sup class="fn" data-p="2" data-n="1">1</sup></p>
+      <p>15.06.1890 предоставлено место диакона при Казанской церкви села Золотухи Енотаевского уезда.<sup class="fn" data-p="2" data-n="2">2</sup></p>
+      <p>18.09.1890 рукоположен во диакона.<sup class="fn" data-p="2" data-n="3">3</sup></p>
+      <p>18.04.1892 предоставлено священническое место при Удачинской Покровской церкви Енотаевского уезда.<sup class="fn" data-p="2" data-n="4">4</sup></p>
+      <p>17.05.1892 рукоположен во священника.<sup class="fn" data-p="2" data-n="5">5</sup></p>
+      <p>12.08.1893 перемещен к Обиленской Михаило-Архангельской церкви.<sup class="fn" data-p="2" data-n="6">6</sup></p>
+      <p>21.05.1898 перемещен к Николаевской церкви Светлого Яра.<sup class="fn" data-p="2" data-n="7">7</sup></p>
+      <p>16.08.1899 утвержден законоучителем в Светлоярском двуклассном училище.<sup class="fn" data-p="2" data-n="8">8</sup></p>
+      <p>05.03.1901 награжден набедренником.<sup class="fn" data-p="2" data-n="9">9</sup></p>
+      <p>24.07.1902 перемещен в село Николаевку Астраханского уезда.<sup class="fn" data-p="2" data-n="10">10</sup></p>
+      <p>25.08.1904 перемещен в село Киселевка Черноярского уезда.<sup class="fn" data-p="2" data-n="11">11</sup></p>
+      <p>24.09.1904 утвержден в должности законоучителя двуклассного сельского училища в село Киселевка.<sup class="fn" data-p="2" data-n="12">12</sup></p>
+      <p>28.03.1905 награжден скуфьей.<sup class="fn" data-p="2" data-n="13">13</sup></p>
+      <p>05.07.1906 перемещены один на место другого священники с. Киселевки Черноярского уезда Константин Богородицкий и священник села Верхне-Ахтубинского Константин Николаев.<sup class="fn" data-p="2" data-n="14">14</sup> Служить, однако, довелось в хуторе Букатине, чей Никольский храм приписан был к Николаевскому храму села Верхне-Ахтубинского, а причт считался приписным третьим штатом.<sup class="fn" data-p="2" data-n="15">15</sup></p>
+      <p>23.10.1907 утвержден приходским законоучителем в Букатинском хуторском училище.<sup class="fn" data-p="2" data-n="16">16</sup></p>
+      <p>18.06.1913 утвержден депутатом на Епархиальный съезд духовенства и церковных старост от 2-го округа Царевского уезда.<sup class="fn" data-p="2" data-n="17">17</sup></p>
+      <p>28.11.1913 утвержден членом благочиннического совета 2-го округа Царевского уезда.<sup class="fn" data-p="2" data-n="18">18</sup></p>
+      <p>28.11.1913 утвержден в должности депутата на Епархиальный съезд от 2-го благочиннического округа Царевского уезда.<sup class="fn" data-p="2" data-n="19">19</sup></p>
+      <p>17.07.1915 кандидат на Епархиальный съезд духовенства и церковных старост от 2-го округа Царевского уезда.<sup class="fn" data-p="2" data-n="20">20</sup></p>
+      <p>Его отец, заштатный диакон, находящийся на псаломщической вакансии при церкви села Заветного Черноярского уезда, скончался 22.01.1917.<sup class="fn" data-p="2" data-n="21">21</sup> Видимо, в связи с этим фактом возникла скандальная ситуация с епархиальным начальством, за которую он был отрешен от священнического места Николаевской церкви хутора Букатина Царевского уезда с определением на псаломщическое место села Бахтемировского Астраханского уезда с запрещением священнослужения по определению епархиального начальства 27–29.01.1917.<sup class="fn" data-p="2" data-n="22">22</sup></p>
+      <p>12.07/01.08.1917 освобожден от псаломщического места церкви села Бахтемировского с увольнением за штат запрещенный в священнослужении священник Константин Богородицкий.<sup class="fn" data-p="2" data-n="23">23</sup></p>
+      <p>…</p>
+      <p>С 1922 по 1937 гг. служил в Никольском приходе Красной Слободы (бывший хутор Букатин до 1923 г.), уже будучи протоиереем. Вместе с ним служили в 1924 г. священник Константин Цевелев, а в 1928 г. — Гиперборейский Валерьян Иаковлевич.<sup class="fn" data-p="2" data-n="24">24</sup></p>
+      <p>В 1937 г. был арестован и осужден на 5 лет. Наказание отбывал в г. Камышине Сталинградской области.</p>
+      <p>В июне 1941 г. — новое обвинение по статье 58.10, а 11.11.1941 приговорен к высшей мере наказания — расстрелу. Последняя дата жизни — кассационная жалоба в Судебную коллегию Верховного суда РСФСР от 16.11.1941.</p>
+      <p>02.03.1992 реабилитирован Волгоградской областной прокуратурой.<sup class="fn" data-p="2" data-n="25">25</sup></p>
+    </div>
+  </div>
+</div>
+</section>
+<!-- ════════════════ III. ВАУЛИН ════════════════ -->
+<section class="priest" id="priest-3">
+<div class="priest-inner">
+  <div class="priest-photo-col">
+    <div class="photo-circle"><img src="Ваулин%20Иосиф.png" alt="Ваулин Иосиф Григорьевич"></div>
+    <p class="photo-years">Ваулин<br>Иосиф Григорьевич</p>
+  </div>
+  <div class="priest-bio-col">
+    <p class="priest-num">III · Священник</p>
+    <h2 class="priest-name">Ваулин<br>Иосиф Григорьевич</h2>
+    <p class="priest-lifespan">Годы жизни: †15.08.1921</p>
+    <div class="divider"></div>
+    <div class="priest-meta">
+      <p class="meta-places-label">Места служений<span class="meta-places-sub">(в границах Калачевской епархии Волгоградской области):</span></p>
+      <p class="meta-places-text">село Житкур Царевского уезда (Рождество-Богородицкая церковь);<br>село Бирючья Балка Царевского уезда (Покровская церковь).</p>
+    </div>
+    <div class="priest-text">
+      <p>Сын священника Григория Петровича Ваулина, перемещенного в Астраханскую епархию из Донской.</p>
+      <p>1910 г. окончил Астраханскую духовную семинарию с переэкзаменовкой.<sup class="fn" data-p="3" data-n="1">1</sup></p>
+      <p>1910/1911 гг. определен на учительскую вакансию в с. Солодники Черноярского уезда к второклассной церковно-приходской школе.<sup class="fn" data-p="3" data-n="2">2</sup></p>
+      <p>…</p>
+      <p>1914/1915 гг. учитель Житкурской одноклассной школы Царевского уезда.<sup class="fn" data-p="3" data-n="3">3</sup></p>
+      <p>13.08.1915 определен на священническую вакансию к церкви села Бирючья Балка Царевского уезда учитель церковно-приходской школы студент Астраханской духовной семинарии.<sup class="fn" data-p="3" data-n="4">4</sup></p>
+      <p>1916/1917 гг. священник Покровской церкви села Бирючья Балка Царевского уезда.<sup class="fn" data-p="3" data-n="5">5</sup></p>
+      <p>23.10.1916 перемещен на псаломщическую вакансию к Христорождественской церкви г. Астрахани запрещенный в священнослужении священник.<sup class="fn" data-p="3" data-n="6">6</sup></p>
+      <p>…</p>
+      <p>Священник с. Пологое Займище Иосиф Ваулин организовал Союз верующих России.</p>
+      <p>15.01.1921 арест и препровождение в Царицынскую тюрьму вместе с группой священнослужителей по делу «об обновлении икон»<sup class="fn" data-p="3" data-n="7">7</sup> и обвинению в агитации против советской власти.</p>
+      <p>06.02.1921 прихожане Вознесенской церкви села Пологое Займище Ленинского уезда ходатайствовали об освобождении арестованного по делу обновления икон их священника И.Г. Ваулина, приговоренного к расстрелу.<sup class="fn" data-p="3" data-n="8">8</sup></p>
+      <p>15.08.1921 вместе с иеромонахом Матвеем Олейниковым был расстрелян.</p>
+      <p>02.02.1998 реабилитирован прокуратурой Волгоградской области.<sup class="fn" data-p="3" data-n="9">9</sup></p>
+    </div>
+  </div>
+</div>
+</section>
+<!-- ════════════════ IV. ГВОЗДЕВ ════════════════ -->
+<section class="priest" id="priest-4">
+<div class="priest-inner">
+  <div class="priest-photo-col">
+    <div class="photo-circle"><div class="photo-placeholder"><img src="priest_icon.svg"></div></div>
+    <p class="photo-years">Гвоздев<br>Григорий Ильич</p>
+  </div>
+  <div class="priest-bio-col">
+    <p class="priest-num">IV · Священник</p>
+    <h2 class="priest-name">Гвоздев<br>Григорий Ильич</h2>
+    <p class="priest-lifespan">Годы жизни: †13.08.1917</p>
+    <div class="divider"></div>
+    <div class="priest-meta">
+      <p class="meta-places-label">Места служений<span class="meta-places-sub">(в границах Калачевской епархии Волгоградской области):</span></p>
+      <p class="meta-places-text">село Верхне-Погромное Царевского уезда (Покровская церковь);<br>село Верхне-Ахтубинское Царевского уезда (Николаевская церковь);<br>хутор Букатин Царевского уезда (Николаевская церковь).</p>
+    </div>
+    <div class="priest-text">
+      <p>Дьяконский сын. Сын диакона Ильи Иоанновича Гвоздева (1820–?), брат священников Василия Ильича Гвоздева и Николая Ильича Гвоздева. У Григория был еще младший брат Михаил (†03.02.1897), который закончил Черноярское городское училище в 1882 г., но прослужил всю свою недолгую жизнь псаломщиком в различных церквах Царевского уезда, скончавшись в слободе Николаевской.</p>
+      <p>1885 г. окончил Астраханскую духовную семинарию по 2-му разряду<sup class="fn" data-p="4" data-n="1">1</sup> с большим трудом.</p>
+      <p>22.06.1885 определен по прошению псаломщиком Новоникольской Параскевинской церкви Царевского уезда окончивший курс Астраханской духовной семинарии Григорий Гвоздев.<sup class="fn" data-p="4" data-n="2">2</sup></p>
+      <p>15.08.1887 предоставлено место священническое при Покровской церкви села Верхне-Погромного.<sup class="fn" data-p="4" data-n="3">3</sup></p>
+      <p>04.10.1887 рукоположен во священника.<sup class="fn" data-p="4" data-n="4">4</sup></p>
+      <p>02.02.1888 назначен законоучителем в Верхне-Погроминском сельском училище.<sup class="fn" data-p="4" data-n="5">5</sup></p>
+      <p>В 1891 г. он становится постоянным членом Астраханского епархиального комитета Православного миссионерского общества. Вероятно, с этим и связано то, что именно с этого года Григорий Гвоздев начинает печататься в «Астраханских епархиальных ведомостях» (далее АЕВ). Первая опубликованная статья священника Григория Гвоздева и диакона Алипия Архангельского называлась «Краткие сведения о селе Верхне-Погромном Царевского уезда»<sup class="fn" data-p="4" data-n="6">6</sup>, вышедшая 15 мая, представляла собой первую краеведческую историю данного селения. Однако Григорий Гвоздев в этой статье написал миссионерскую часть (о переходе из молоканства в православие местной сельчанки А.А. Дюковой), а краеведческую написал Архангельский. В подтверждение этого тезиса в конце того же года (15 декабря) вышеупомянутый диакон дополнил эту статью своей новой краеведческой публикацией в АЕВ «Дополнительные сведения о селе Верхне-Погромном Царевского уезда».<sup class="fn" data-p="4" data-n="7">7</sup> В том же номере выходит статья и Григория Гвоздева «Чудо милости Божией»<sup class="fn" data-p="4" data-n="8">8</sup>, об исцелении умирающей после святого причастия.</p>
+      <p>13.11.1891 награжден набедренником.<sup class="fn" data-p="4" data-n="9">9</sup></p>
+      <p>04.11.1892 объявлена Архипастырская признательность и благодарность.<sup class="fn" data-p="4" data-n="10">10</sup></p>
+      <p>14.02.1894 в АЕВ печатается некролог «священник Николай Андреевич Диаконов», посвященный внезапно заболевшему еще молодому благочинному, прослужившему на этой должности 4 года и бывшему сослуживцу, написанный о. Григорием Гвоздевым.<sup class="fn" data-p="4" data-n="11">11</sup></p>
+      <p>16.09.1895 в АЕВ выходит статья Григория Гвоздева «Освящение и поднятие крестов на церковь в селе Верхне-Погромном».<sup class="fn" data-p="4" data-n="12">12</sup></p>
+      <p>25.01.1896 ему преподано Архипастырское благословение с изъявлением благодарности за отлично-усердную службу.<sup class="fn" data-p="4" data-n="13">13</sup></p>
+      <p>01.11.1897 в АЕВ выходит статья Григория Гвоздева «Религиозно-нравственные народные чтения в селе Верхне-Погромном Царевского уезда»<sup class="fn" data-p="4" data-n="14">14</sup> о миссионерском и просветительском новшестве чтения для всех желающих христиан еженедельных лекций не только на религиозные, но и на исторические темы, с использованием «волшебного фонаря» (диапроектора) при показе иллюстративного материала.</p>
+      <p>12.03.1898 он награжден скуфьей за отлично-усердную службу.<sup class="fn" data-p="4" data-n="15">15</sup></p>
+      <p>Числится в списках членов Астраханского епархиального комитета православного миссионерского общества с ежегодными взносами в 1897 г.<sup class="fn" data-p="4" data-n="16">16</sup></p>
+      <p>01.04.1898 в АЕВ выходит статья Григория Гвоздева «Религиозно-нравственные чтения в селе Верхне-Погромном»<sup class="fn" data-p="4" data-n="17">17</sup> в продолжение предыдущей своей статьи.</p>
+      <p>01.09.1898 в АЕВ выходит еще одна статья «Вразумление Божие»<sup class="fn" data-p="4" data-n="18">18</sup> о чудесах почитания икон.</p>
+      <p>16.05.1903 там же выходит статья «Присоединение к православию в с. Верхне-Погромном»<sup class="fn" data-p="4" data-n="19">19</sup> из секты иудействующей двух сельчанок А.А. Мокеевой и А.Т. Исаевой (Груниной).</p>
+      <p>01.12.1903 печатается «Приветственная речь Григория Гвоздева Епископу Астраханскому Георгию» при посещении им села Верхне-Погромное.<sup class="fn" data-p="4" data-n="20">20</sup></p>
+      <p>11.11.1904 принимал участие в освящении нового каменного храма во имя Введения Пресвятой Богородицы в Рахинке.<sup class="fn" data-p="4" data-n="21">21</sup></p>
+      <p>По определению Святейшего Синода от 07.04.1905 удостоен награждения ко дню рождения Императора камилавкой.<sup class="fn" data-p="4" data-n="22">22</sup></p>
+      <p>02.09.1905 утвержден в должности законоучителя Верхне-Погроминского одноклассного училища.<sup class="fn" data-p="4" data-n="23">23</sup></p>
+      <p>03.10.1906 назначен на должность благочинного 2-го округа.<sup class="fn" data-p="4" data-n="24">24</sup></p>
+      <p>08.04.1910 перемещен в с. Верхне-Ахтубинское на священническую вакансию.<sup class="fn" data-p="4" data-n="25">25</sup> По определению Святейшего Синода от 30.03.1910 награжден за заслуги по духовному ведомству ко дню рождения Императора наперсным крестом.<sup class="fn" data-p="4" data-n="26">26</sup></p>
+      <p>13.09.1910 утвержден в должности законоучителя Верхне-Ахтубинского мужского одноклассного училища.<sup class="fn" data-p="4" data-n="27">27</sup></p>
+      <p>20.02.1917 перемещен согласно прошению на священническую вакансию к церкви хутора Букатин<sup class="fn" data-p="4" data-n="28">28</sup> и тогда же был освобожден от должности благочинного 2-го округа<sup class="fn" data-p="4" data-n="29">29</sup>, из которого на тот момент в результате реорганизации был выделен 6-й округ.<sup class="fn" data-p="4" data-n="30">30</sup></p>
+      <p>16.08.1917 исключен из списков за смертью 13.08.1917.<sup class="fn" data-p="4" data-n="31">31</sup></p>
+      <p>10.09.1917 в АЕВ выходит статья «Убийство священника х. Букатин Григория Гвоздева и его жены».<sup class="fn" data-p="4" data-n="32">32</sup></p>
+    </div>
+  </div>
+</div>
+</section>
+<!-- ════════════════ V. ДОБРОНРАВОВ ════════════════ -->
+<section class="priest" id="priest-5">
+<div class="priest-inner">
+  <div class="priest-photo-col">
+    <div class="photo-circle"><img src="Добронравов%20Алексей.png" alt="Добронравов Алексей Александрович"></div>
+    <p class="photo-years">Добронравов<br>Алексей Александрович</p>
+  </div>
+  <div class="priest-bio-col">
+    <p class="priest-num">V · Священник</p>
+    <h2 class="priest-name">Добронравов<br>Алексей Александрович</h2>
+    <p class="priest-lifespan">Годы жизни: 1880–05.03.1938</p>
+    <div class="divider"></div>
+    <div class="priest-meta">
+      <p class="meta-places-label">Места служений<span class="meta-places-sub">(в границах Калачевской епархии Волгоградской области):</span></p>
+      <p class="meta-places-text">село Пролейка Царевского уезда (Иоанно-Богословская церковь);<br>село Быково Царевского уезда (Троицкая церковь);<br>слобода Николаевская Царевского уезда (Александро-Невская церковь);<br>слобода Николаевская Царевского уезда (Троицкая церковь).</p>
+    </div>
+    <div class="priest-text">
+      <p>1880 г. родился в семье священника Александра Терентьевича Добронравова.</p>
+      <p>1902 г. окончил курс Астраханской духовной семинарии по 2-му разряду.<sup class="fn" data-p="5" data-n="1">1</sup></p>
+      <p>18.10.1905 зачислено священническое место в селе Пролейке Царевского уезда за учителем Алексеем Добронравовым.<sup class="fn" data-p="5" data-n="2">2</sup></p>
+      <p>27.12.1905 утвержден в должности законоучителя Пролейкского сельского училища.<sup class="fn" data-p="5" data-n="3">3</sup></p>
+      <p>26.03.1908 разрешено преподавание Закона Божия в Калмыцко-Балкском сельском училище Царевского уезда учительнице того же училища под наблюдением священника села Пролейки того же уезда Алексея Добронравова.<sup class="fn" data-p="5" data-n="4">4</sup></p>
+      <p>04.03.1910 утверждена преподавательницей Закона Божия в Бирючье-Балкском одноклассном училище местная учительница под наблюдением священника села Пролейки того же уезда Алексея Добронравова с 16.11.1909.<sup class="fn" data-p="5" data-n="5">5</sup></p>
+      <p>16.03.1910 награжден набедренником.<sup class="fn" data-p="5" data-n="6">6</sup></p>
+      <p>20.01.1911 утвержден в должности члена благочиннического совета 3-го округа Царевского уезда.<sup class="fn" data-p="5" data-n="7">7</sup></p>
+      <p>25.06.1911 утвержден в должности духовного следователя 3-го округа Царевского уезда на трехлетие 1912–1914.<sup class="fn" data-p="5" data-n="8">8</sup></p>
+      <p>27.10.1912 перемещен согласно прошению на священническую вакансию к Троицкой церкви села Быково Царевского уезда.<sup class="fn" data-p="5" data-n="9">9</sup></p>
+      <p>21.12.1912 за труды по миссии преподано архипастырское благословение.<sup class="fn" data-p="5" data-n="10">10</sup></p>
+      <p>10.01.1913 утвержден в должности члена ревизионно-наблюдательного комитета Быковского церковно-свечного склада.<sup class="fn" data-p="5" data-n="11">11</sup></p>
+      <p>06.12.1913 утвержден в должности члена благочиннического совета 3-го округа Царевского уезда.<sup class="fn" data-p="5" data-n="12">12</sup></p>
+      <p>13.03.1914 назначен на должность законоучителя в обоих 2-х классных училищах села Быково Царевского уезда.<sup class="fn" data-p="5" data-n="13">13</sup></p>
+      <p>1916/1917 гг. священник Троицкой церкви села Быково Царевского уезда, исправляющий должность благочинного, заведующий Быковской и Калиновской смешанными школами.<sup class="fn" data-p="5" data-n="14">14</sup></p>
+      <p>20.04.1918 награжден камилавкой.<sup class="fn" data-p="5" data-n="15">15</sup></p>
+      <p>В конце 1918 года переведен в Николаевскую слободу Царевского уезда Астраханской губернии, где он служил сначала в Александро-Невской, а затем в Николаевской церкви.<sup class="fn" data-p="5" data-n="16">16</sup></p>
+      <p>1919 г. первый арест по обвинению в вооруженном сопротивлении частям Красной армии.</p>
+      <p>1919 г. тайно уехал на Кавказ, в Грозный, где служил в церкви женского монастыря. Вскоре вызвал туда семью, но впоследствии, в мае 1920 года, вернулся с семьей в Николаевскую слободу.</p>
+      <p>1923 г. арестован ОГПУ за «контрреволюционную деятельность», но вскоре выпущен на свободу без судебного разбирательства.</p>
+      <p>1930 г. протоиерей Алексий Добронравов стал благочинным Николаевской слободы.</p>
+      <p>18.04.1933 протоиерей Алексий Добронравов был арестован.</p>
+      <p>Планы по сооружению плотины через Волгу в районе Камышина и затоплению Николаевки, которые широко обсуждались в то время, были приписаны именно «контрреволюционной организации церковников» в целях борьбы с советской властью. На этом основании было сформулировано обвинительное заключение и вынесено решение районной тройки: двоих священников приговорили к трем годам концлагеря.</p>
+      <p>В конце 1936 г. вернулся из лагерей больной, сидел он где-то в районе Байкала, переехал в станицу Перекопскую Клетского района Сталинградской области, где стал служить священником Богоявленской церкви.</p>
+      <p>12.02.1938 арестован «за систематическую агитацию и церковную пропаганду, а также высказывания террористического характера».</p>
+      <p>14.02.1938 заседание тройки при Управлении НКВД по Сталинградской области вынесло постановление о расстреле протоиерея А.А. Добронравова за то, что «систематически вел контрреволюционную агитацию и церковную пропаганду, высказывал контрреволюционную повстанческую и террористическую пропаганду».</p>
+      <p>05.03.1938 приговор приведен в исполнение в Сталинграде, место захоронения неизвестно.</p>
+      <p>4–7.07.1989 по заключению прокурора Волгоградской области А.А. Добронравов посмертно реабилитирован 4–7 июля 1989 года за обе судимости.</p>
+    </div>
+  </div>
+</div>
+</section>
+<!-- ════════════════ VI. КАРХАЛЕВ ════════════════ -->
+<section class="priest" id="priest-6">
+<div class="priest-inner">
+  <div class="priest-photo-col">
+    <div class="photo-circle"><img src="Кархалев%20Михаил.png" alt="Кархалев Михаил Александрович"></div>
+    <p class="photo-years">Кархалев<br>Михаил Александрович</p>
+  </div>
+  <div class="priest-bio-col">
+    <p class="priest-num">VI · Священник</p>
+    <h2 class="priest-name">Кархалев<br>Михаил Александрович</h2>
+    <p class="priest-lifespan">Годы жизни: 1886–1918</p>
+    <div class="divider"></div>
+    <div class="priest-meta">
+      <p class="meta-places-label">Места служений<span class="meta-places-sub">(в границах Калачевской епархии Волгоградской области):</span></p>
+      <p class="meta-places-text">слобода Рахинка Царевского уезда (Михаило-Архангельская церковь);<br>село Пришиб Царевского уезда (Троицкая церковь).</p>
+    </div>
+    <div class="priest-text">
+      <p>1886 г. родился.</p>
+      <p>1908 г. окончил Астраханскую духовную семинарию по 1-му разряду.<sup class="fn" data-p="6" data-n="1">1</sup></p>
+      <p>18.06.1908 зачислено диаконское место Михаило-Архангельской церкви слободы Рахинки за студентом Астраханской духовной семинарии Михаилом Кархалевым.<sup class="fn" data-p="6" data-n="2">2</sup></p>
+      <p>10.02.1909 назначен к посвящению в священника к Троицкой церкви села Пришиба Царевского уезда.<sup class="fn" data-p="6" data-n="3">3</sup></p>
+      <p>05.09.1909 утвержден в должности смотрителя Пришибинского церковно-свечного склада Царевского уезда.<sup class="fn" data-p="6" data-n="4">4</sup></p>
+      <p>24.09.1909 утвержден в должности законоучителя Пришибинских мужского и женского одноклассных училищ.<sup class="fn" data-p="6" data-n="5">5</sup></p>
+      <p>12.07.1910 перемещен в первый штат со второго.<sup class="fn" data-p="6" data-n="6">6</sup></p>
+      <p>18.06.1913 утвержден в должности кандидата к духовному следователю 2-го благочиннического округа Царевского уезда.<sup class="fn" data-p="6" data-n="7">7</sup></p>
+      <p>28.11.1913 утвержден в должности члена благочиннического совета 2-го округа Царевского уезда.<sup class="fn" data-p="6" data-n="8">8</sup></p>
+      <p>11.11.1914 освобожден согласно прошению от должности законоучителя Пришибинских мужского и женского одноклассных училищ и утвержден согласно прошению на такой же должности в Пришибинском вновь открытом одноклассном 3-х комплектном земском училище.<sup class="fn" data-p="6" data-n="9">9</sup></p>
+      <p>21.07.1915 освобожден от должности смотрителя Пришибинского церковно-свечного склада Царевского уезда.<sup class="fn" data-p="6" data-n="10">10</sup></p>
+      <p>25.01.1916 перемещен согласно прошению к Дмитриевской церкви села Болхуны Енотаевского уезда.<sup class="fn" data-p="6" data-n="11">11</sup></p>
+      <p>05.03.1916 утвержден в должности законоучителя Болхунского 3-го начального училища.<sup class="fn" data-p="6" data-n="12">12</sup></p>
+      <p>30.03.1916 утвержден в должности кандидата к духовному следователю 3-го благочиннического округа Енотаевского уезда.<sup class="fn" data-p="6" data-n="13">13</sup></p>
+      <p>22.06.1916 утвержден в должности депутата от 3-го благочиннического округа Енотаевского уезда на епархиальный съезд духовенства и церковных старост.<sup class="fn" data-p="6" data-n="14">14</sup></p>
+      <p>20.04.1918 награжден набедренником.<sup class="fn" data-p="6" data-n="15">15</sup></p>
+      <p>29.12.1918 произнес речь, в которой декрет об отделении церкви от государства объявил началом гонения на веру, следствием чего должно стать закрытие всех церквей. После этого местные большевики в селе Болхуны инициировали бунт, который был жестоко подавлен. Сам же священник был расстрелян по дороге между Болхунами и Владимировкой (ныне г. Ахтубинск).<sup class="fn" data-p="6" data-n="16">16</sup></p>
+    </div>
+  </div>
+</div>
+</section>
+<!-- ════════════════ VII. КРЕСТОВОЗДВИЖЕНСКИЙ ════════════════ -->
+<section class="priest" id="priest-7">
+<div class="priest-inner">
+  <div class="priest-photo-col">
+    <div class="photo-circle"><img src="Крестовоздвиженский_Сергей.png" alt="Крестовоздвиженский Сергей Васильевич"></div>
+    <p class="photo-years">Крестовоздвиженский<br>Сергей Васильевич</p>
+  </div>
+  <div class="priest-bio-col">
+    <p class="priest-num">VII · Священник</p>
+    <h2 class="priest-name">Крестовоздвиженский<br>Сергей Васильевич</h2>
+    <p class="priest-lifespan">Годы жизни: 30.06.1874–04.02.1938</p>
+    <div class="divider"></div>
+    <div class="priest-meta">
+      <p class="meta-places-label">Места служений<span class="meta-places-sub">(в границах Калачевской епархии Волгоградской области):</span></p>
+      <p class="meta-places-text">село Заплавное Царевского уезда (Покровская церковь).</p>
+    </div>
+    <div class="priest-text">
+      <p>30.06.1874 родился в семье псаломщика в г. Саратове.</p>
+      <p>1891 г. окончил Саратовское духовное училище.</p>
+      <p>1891–1893 гг. обучался в Саратовской духовной семинарии (не закончил, исключен со 3-го класса).<sup class="fn" data-p="7" data-n="1">1</sup></p>
+      <p>1893 г., август. Принят во 2-й класс Астраханской духовной семинарии из Саратовской семинарии<sup class="fn" data-p="7" data-n="2">2</sup> (не окончил).</p>
+      <p>31.05.1897 учитель церковно-приходской школы Петропавловской церкви на соляной пристани слободы Владимировки определен на вакансию диакона к Николаевской церкви с. Тишкова Астраханского уезда.<sup class="fn" data-p="7" data-n="3">3</sup></p>
+      <p>14.12.1902 перемещен диакон села Тишкова Астраханского уезда в село Каралат того же уезда на диаконскую вакансию.<sup class="fn" data-p="7" data-n="4">4</sup></p>
+      <p>03.11.1903 уволен на службу в Саратовскую епархию диакон села Каралата.<sup class="fn" data-p="7" data-n="5">5</sup></p>
+      <p>20.08.1903 предоставлено место диаконское при церкви села Березняков Вольского уезда диакону с. Каралата Астраханской епархии того же уезда Сергию Крестовоздвиженскому.<sup class="fn" data-p="7" data-n="6">6</sup></p>
+      <p>17.03.1907 предоставлено место диаконское при Саратовском Александро-Невском Кафедральном Соборе диакону Николаевской церкви села Березников Вольского уезда Сергию Крестовоздвиженскому.<sup class="fn" data-p="7" data-n="7">7</sup></p>
+      <p>05.09.1907 предоставлено место диаконское при Вознесенской церкви г. Кузнецка диакону Саратовского Кафедрального Александро-Невского собора Сергию Крестовоздвиженскому.<sup class="fn" data-p="7" data-n="8">8</sup></p>
+      <p>13.03.1909 предоставлено место диаконское при Казанской церкви с. Терновки Балашовского уезда диакону Вознесенской церкви г. Кузнецка Сергию Крестовоздвиженскому.<sup class="fn" data-p="7" data-n="9">9</sup></p>
+      <p>09.08.1913 перемещен диакон церкви села Терновки Балашовского уезда Сергий Крестовоздвиженский к Никитинской церкви села Отрады Царицынского уезда.<sup class="fn" data-p="7" data-n="10">10</sup></p>
+      <p>1914–1919 гг. служил диаконом в селе Отрада.</p>
+      <p>1919–1923 гг. служил священником в селе Песчанки.</p>
+      <p>12.09.1920 арестован ГубЧК, обвинялся в антисоветской агитации и привлекался к административным порядкам за несвоевременный взнос страховых сумм.</p>
+      <p>27.01.1923 священника Крестовоздвиженского арестовали, завели анкету на арестованного с зачислением за Царицынским ОГПУ и обвинили в антисоветской агитации и неподчинении советской власти по ст. 69-I части УК РСФСР. Вину он не признал.</p>
+      <p>28.03.1924 ОГПУ постановило выслать Крестовоздвиженского С.В. через ПП ОГПУ на Урал сроком на два года.</p>
+      <p>04.04.1930 второй раз отец Сергий был арестован и снова обвинен в антисоветской агитации. На допросе он сказал: «В проповедях антисоветской агитацией я никогда не занимался. Против колхозов ничего никогда не говорил. Религиозные обряды для антисоветской агитации не использовал. Себя виновным я не признаю».</p>
+      <p>24.04.1930 заседание тройки ПП ОГПУ по НВК приговорило Крестовоздвиженского С.В. к выселению в Северный край на 3 года.</p>
+      <p>23.01.1938 третий раз священника уже села Заплавного Средне-Ахтубинского района арестовали и обвинили в контрреволюционной деятельности. Вину он не признал.</p>
+      <p>31.01.1938 заседание тройки УНКВД Сталинградской области приговорило его к расстрелу, лично принадлежащее ему имущество было конфисковано.</p>
+      <p>04.02.1938 приговор приведен в исполнение.</p>
+      <p>31.05.1989 реабилитирован прокуратурой Волгоградской области по 2-му делу.</p>
+      <p>13.06.1989 реабилитирован прокуратурой Волгоградской области по 3-му делу.<sup class="fn" data-p="7" data-n="11">11</sup></p>
+      <p>По 1-му делу реабилитации так и не последовало.</p>
+    </div>
+  </div>
+</div>
+</section>
+<!-- ════════════════ VIII. КУДИНОВ ════════════════ -->
+<section class="priest" id="priest-8">
+<div class="priest-inner">
+  <div class="priest-photo-col">
+    <div class="photo-circle"><img src="Кудинов_Стефан.png" alt="Кудинов Стефан Петрович"></div>
+    <p class="photo-years">Кудинов<br>Стефан Петрович</p>
+  </div>
+  <div class="priest-bio-col">
+    <p class="priest-num">VIII · Священник</p>
+    <h2 class="priest-name">Кудинов<br>Стефан Петрович</h2>
+    <p class="priest-lifespan">Годы жизни: 1882–1933</p>
+    <div class="divider"></div>
+    <div class="priest-meta">
+      <p class="meta-places-label">Места служений<span class="meta-places-sub">(в границах Калачевской епархии Волгоградской области):</span></p>
+      <p class="meta-places-text">село Пришиб Царевского уезда (Казанская церковь);<br>село Быково Царевского уезда (Троицкая церковь).</p>
+    </div>
+    <div class="priest-text">
+      <p>1882 г. родился в станице Суворовской области Войска Донского.<sup class="fn" data-p="8" data-n="1">1</sup></p>
+      <p>1904 г. окончил Санкт-Петербургскую духовную семинарию по 1-му разряду со званием студента.</p>
+      <p>1905 г. второй учитель Солодниковской второклассной министерской школы Черноярского уезда.<sup class="fn" data-p="8" data-n="2">2</sup></p>
+      <p>1906–1907 старший учитель Солодниковской второклассной министерской школы Черноярского уезда.<sup class="fn" data-p="8" data-n="3">3</sup></p>
+      <p>14/17.03.1906 учредил Общество трезвости в честь Смоленской Божией Матери и Апостола Никанора при Апостоло-Никаноровской церкви села Солодники Черноярского уезда.<sup class="fn" data-p="8" data-n="4">4</sup></p>
+      <p>14.12.1907 определен на священническую вакансию (2-го штата) к Казанской церкви села Солодники Черноярского уезда, старший учитель второклассной школы названного села.<sup class="fn" data-p="8" data-n="5">5</sup></p>
+      <p>1908–1911 гг. заведующий и законоучитель Солодниковской мужской второклассной церковно-приходской школой, заведующий Солодниковской образцовой мужской церковно-приходской школой при второклассной мужской школе.<sup class="fn" data-p="8" data-n="6">6</sup></p>
+      <p>1909 г. священник Кудинов публикует в АЕВ заметку «Посещение Преосвященнейшим Георгием епископом Астраханским Солодниковской школы»<sup class="fn" data-p="8" data-n="7">7</sup>, где сообщает о своем опыте борьбы за трезвость, высоко одобренном как епископом, так и редакцией АЕВ, пригласившей священника Кудинова к публикации подобного опыта.</p>
+      <p>1910 г. в ответ на приглашение священник Кудинов публикует новую статью «Общество трезвости при Апостоло-Никаноровской церкви села Солодников».<sup class="fn" data-p="8" data-n="8">8</sup></p>
+      <p>23.12.1910 награжден набедренником за миссионерские труды.<sup class="fn" data-p="8" data-n="9">9</sup></p>
+      <p>15.02.1911 назначен окружным миссионером 2-го участка Черноярского уезда.<sup class="fn" data-p="8" data-n="10">10</sup></p>
+      <p>12.03.1912 награжден набедренником.<sup class="fn" data-p="8" data-n="11">11</sup></p>
+      <p>06–12.08.1912 в Москве состоялся всероссийский съезд практических деятелей по борьбе с алкоголизмом в здании Московской духовной семинарии под председательством члена Государственного Совета архиепископа Новогродского Арсения. В составе делегации от Астраханской епархии из 3 человек членов Астраханского епархиального кружка ревнителей трезвости был священник Стефан Кудинов.<sup class="fn" data-p="8" data-n="12">12</sup></p>
+      <p>12.01.1913–20.01.1913 будучи окружным миссионером в селе Солодники организует народно-миссионерские курсы с участием двух участковых епархиальных миссионеров Шашина (Черноярский уезд) и Горохова (Царевский уезд).</p>
+      <p>01.03.1913 в АЕВ публикуется статья «Краткосрочные народно-миссионерские курсы в с. Солодниках Черноярского уезда», подписанная «К.»<sup class="fn" data-p="8" data-n="13">13</sup>, под которой угадывается священник Кудинов.</p>
+      <p>14.08.1913 священник села Солодники Черноярского уезда перемещен к Казанской церкви села Пришиба Царевского уезда.<sup class="fn" data-p="8" data-n="14">14</sup></p>
+      <p>1913/1914 гг. заведующий и законоучитель Пришибинской двухклассной школы с учительским классом.<sup class="fn" data-p="8" data-n="15">15</sup></p>
+      <p>11.09.1914 утвержден в должности миссионера-проповедника 2-го участка Астраханской епархии с увольнением от приходской службы.<sup class="fn" data-p="8" data-n="16">16</sup></p>
+      <p>1914 г., сентябрь. В АЕВ в двух номерах публикуется речь епархиального миссионера 2-го участка «Неотложные задачи. Речь в Общем собрании Кирилло-Мефодиевского братства»<sup class="fn" data-p="8" data-n="17">17</sup>, вызванные скорбью о падении духовно-нравственного идеала в приходах. Речь вызвала разнообразные отклики, в том числе несогласие ряда священнослужителей и самой редакции АЕВ. Один из откликов был опубликован за подписью священника Иоанна Алексеевича Соколова.<sup class="fn" data-p="8" data-n="18">18</sup></p>
+      <p>1915 г., январь. В АЕВ в двух номерах публикуется статья «В защиту идеи о возрождении прихода», написанная как продолжение дискуссии с мыслями священника Иоанна Алексеевича Соколова.<sup class="fn" data-p="8" data-n="19">19</sup></p>
+      <p>1914/1917 — епархиальный миссионер 2-го участка Астраханской епархии (село Светлый Яр Черноярского уезда).<sup class="fn" data-p="8" data-n="20">20</sup></p>
+      <p>05.03.1915 награжден скуфьей епархиальный миссионер.<sup class="fn" data-p="8" data-n="21">21</sup></p>
+      <p>29.03.1917 награжден камилавкой епархиальный миссионер.<sup class="fn" data-p="8" data-n="22">22</sup></p>
+      <p>18.07.1917 определен на священническую вакансию к Троицкой церкви села Быково Царевского уезда согласно прошению с совмещением по миссионерству.<sup class="fn" data-p="8" data-n="23">23</sup></p>
+      <p>26.09.1917 освобожден от священнического места церкви села Быково Царевского уезда за принятием на службу в Саратовскую епархию с 30.08.1917.<sup class="fn" data-p="8" data-n="24">24</sup></p>
+      <p>30.08.1917 принят на службу в Саратовскую епархию священник Астраханской епархии Стефан Кудинов, с определением его к церкви завода «Урал-Волга» (Французский завод), Царицынского уезда (Троицкая церковь г. Царицына).<sup class="fn" data-p="8" data-n="25">25</sup></p>
+      <p>13.09.1917 перемещен на 2-ю священническую вакансию к церкви завода «Урал-Волга» Царицынского уезда, священник 3-го штата той же церкви, того же прихода, Стефан Кудинов.<sup class="fn" data-p="8" data-n="26">26</sup></p>
+      <p>17/30.06.1919 после взятия Царицына бароном П.Н. Врангелем священник церкви Французского завода Стефан Кудинов призывал верующих: «Не мстите!»<sup class="fn" data-p="8" data-n="27">27</sup></p>
+      <p>По свидетельству правнучки священника Юлии Артемовой, после 1917 года отец Стефан открыто противостал обновленческому движению, за что подвергался преследованиям властей и был вынужден вместе с семьей переезжать с места на место. Несмотря на бедность и осуждение даже со стороны некоторых детей, он неизменно сохранял твердость веры. На каждом новом месте жительства отец Стефан брал у сельчан в долг корову, семена и рассаду, сажал огород — и всегда возвращал долг раньше срока. Его службы собирали толпы народа, на его проповедях люди плакали. По семейному преданию, донос на него написал один из сослужащих из зависти.</p>
+      <p>Незадолго до ареста, увидев в толпе плачущую жену, отец Стефан успел крикнуть ей: «Сними золото с икон и накорми детей».</p>
+      <p>02.02.1933 арестован в г. Ставрополе Северо-Кавказского края. Приговорен к расстрелу.<sup class="fn" data-p="8" data-n="28">28</sup></p>
+      <p>1933 г., апрель. Расстрелян.</p>
+      <p>По свидетельству родственников, отец Стефан мужественно держался в заключении, поддерживая и утешая соузников. Согласно семейному преданию, осуждённых казнили варварским способом — живыми сбрасывали в горящую яму. Отец Стефан вышел вперед первым и был столкнут в огонь первым, поразив своим мужеством даже палачей.<sup class="fn" data-p="8" data-n="29">29</sup></p>
+      <p>Жена: Евдокия Адриановна.</p>
+    </div>
+  </div>
+</div>
+</section>
+<!-- ════════════════ IX. МИРАНДОВ ════════════════ -->
+<section class="priest" id="priest-9">
+<div class="priest-inner">
+  <div class="priest-photo-col">
+    <div class="photo-circle"><img src="Мирандов%20Василий.png" alt="Мирандов Василий Феодорович"></div>
+    <p class="photo-years">Мирандов<br>Василий Феодорович</p>
+  </div>
+  <div class="priest-bio-col">
+    <p class="priest-num">IX · Священник</p>
+    <h2 class="priest-name">Мирандов<br>Василий Феодорович</h2>
+    <p class="priest-lifespan">Годы жизни: 1873–после 1942</p>
+    <div class="divider"></div>
+    <div class="priest-meta">
+      <p class="meta-places-label">Места служений<span class="meta-places-sub">(в границах Калачевской епархии Волгоградской области):</span></p>
+      <p class="meta-places-text">село Пришиб Царевского уезда (Казанская церковь);<br>село Верхне-Ахтубинское Царевского уезда (Николаевская церковь).</p>
+    </div>
+    <div class="priest-text">
+      <p>1873 г. родился в семье священника Успенской церкви слободы Трех островов Балашовского уезда Саратовской епархии Феодора Элпидифоровича Мирандова (1839–10.09.1912).<sup class="fn" data-p="9" data-n="2">2</sup></p>
+      <p>1887 г. оставлен на второй год во 2-м классе по 3-му разряду для усовершенствования в Балашевском духовном училище.<sup class="fn" data-p="9" data-n="3">3</sup> Более сведений о нем в СЕВ не выявлено.</p>
+      <p>10.11.1891 определен псаломщиком к Верхне-Ахтубинской Николаевской церкви.<sup class="fn" data-p="9" data-n="4">4</sup></p>
+      <p>29.06.1898 посвящен в стихарь.<sup class="fn" data-p="9" data-n="5">5</sup></p>
+      <p>29.07.1899 перемещен на псаломщическую вакансию к Казанской церкви села Пришиба Царевского уезда с возведением в сан диакона.<sup class="fn" data-p="9" data-n="6">6</sup></p>
+      <p>17.06.1902 определен на диаконскую вакансию к Казанской церкви села Пришиба состоящий на псаломщической вакансии диакон.<sup class="fn" data-p="9" data-n="7">7</sup></p>
+      <p>08.10.1905 определен на священническую вакансию к церкви Верхне-Ахтубинского отделения Балашевского женского монастыря с причислением сверх штата к Николаевской церкви села Верхне-Ахтубинского.<sup class="fn" data-p="9" data-n="8">8</sup> Старший брат Алексей Феодорович Мирандов с 22.02.1900 был вторым священником Рождество-Богородицкой церкви Царицынского отделения Балашовского Покровского женского монастыря<sup class="fn" data-p="9" data-n="9">9</sup>, последние сведения о котором имеются по списку награжденных от 29.06.1917 (награжден наперсным крестом).<sup class="fn" data-p="9" data-n="10">10</sup></p>
+      <p>05.10.1908 определен на вакансию второго штата к церкви села Ново-Николаевки Енотаевского уезда сверхштатный священник села Верхне-Ахтубинского по прошению.<sup class="fn" data-p="9" data-n="11">11</sup></p>
+      <p>19.10.1909 утвержден в должности законоучителя Кожевниковского училища Енотаевского уезда.<sup class="fn" data-p="9" data-n="12">12</sup></p>
+      <p>18.03.1913 утвержден в должности духовника духовенства 3-го округа Енотаевского уезда.<sup class="fn" data-p="9" data-n="13">13</sup></p>
+      <p>02.04.1913 награжден набедренником.<sup class="fn" data-p="9" data-n="14">14</sup></p>
+      <p>15.04.1914 утвержден в звании депутата на предстоящий Епархиальный съезд духовенства и церковных старост от 3-го округа Енотаевского уезда.<sup class="fn" data-p="9" data-n="15">15</sup></p>
+      <p>1916/1917 гг. — священник церкви села Ново-Николаевского Енотаевского уезда, законоучитель в Ново-Николаевском одноклассном смешанном начальном училище, председатель Ново-Николаевского отдела Астраханского общества садоводства, огородничества и полеводства.<sup class="fn" data-p="9" data-n="16">16</sup></p>
+      <p>20.04.1918 награжден скуфьею священник Николаевской церкви села Ново-Николаевки Енотаевского уезда.<sup class="fn" data-p="9" data-n="17">17</sup></p>
+      <p>…</p>
+      <p>В 1942 году, согласно следственному делу, значился колхозником с. Ново-Николаевка Астраханской области.<sup class="fn" data-p="9" data-n="18">18</sup></p>
+      <p>22.04.1942 осужден особым совещанием при НКВД СССР и обвинен в антисоветской агитации. Приговор: ссылка в Казахскую ССР на 5 лет.</p>
+      <p>Дальнейшая судьба неизвестна.</p>
+      <p>1989 г. реабилитирован.<sup class="fn" data-p="9" data-n="19">19</sup></p>
+      <p>Семья:</p>
+      <p>Жена: Пелагея Васильевна (Доброва; ?–1934).</p>
+      <p>Дети: Галина (1897–1990), Евгения (1899–1930), Федор (?–1945), Борис (1904–1994).</p>
+    </div>
+  </div>
+</div>
+</section>
+<!-- ════════════════ X. МИХАЙЛОВ ════════════════ -->
+<section class="priest" id="priest-10">
+<div class="priest-inner">
+  <div class="priest-photo-col">
+    <div class="photo-circle"><div class="photo-placeholder"><img src="priest_icon.svg"></div></div>
+    <p class="photo-years">Михайлов<br>Александр Николаевич</p>
+  </div>
+  <div class="priest-bio-col">
+    <p class="priest-num">X · Священник</p>
+    <h2 class="priest-name">Михайлов<br>Александр Николаевич</h2>
+    <p class="priest-lifespan">Годы жизни: 17.11.1876–8.02.1938¹</p>
+    <div class="divider"></div>
+    <div class="priest-meta">
+      <p class="meta-places-label">Места служений<span class="meta-places-sub">(в границах Калачевской епархии Волгоградской области):</span></p>
+      <p class="meta-places-text">слобода Николаевская Царевского уезда (Троицкая церковь);<br>село Средне-Погромное Царевского уезда (Покровская церковь).</p>
+    </div>
+    <div class="priest-text">
+      <p>17.11.1876 родился в г. Камышине.</p>
+      <p>08.07.1898 студент Астраханской Духовной семинарии определен на вакансию диакона к Троицкой церкви слободы Николаевской.<sup class="fn" data-p="10" data-n="2">2</sup></p>
+      <p>18.07.1901 определен на священническую вакансию в село Вязовку Черноярского уезда диакон Троицкой церкви слободы Николаевской.<sup class="fn" data-p="10" data-n="3">3</sup></p>
+      <p>29.07.1901 оставлен на диаконском месте при Троицкой церкви слободы Николаевской определенный 18.07.1901 на священническую вакансию в село Вязовку Черноярского уезда, диакон.<sup class="fn" data-p="10" data-n="4">4</sup></p>
+      <p>15.06.1902 определен на священническую вакансию в село Средне-Погромное диакон Троицкой церкви слободы Николаевской.<sup class="fn" data-p="10" data-n="5">5</sup></p>
+      <p>30.07.1902 утвержден в качестве законоучителя 1-го Средне-Погроминского одноклассного училища.<sup class="fn" data-p="10" data-n="6">6</sup></p>
+      <p>19.01.1911 утвержден в должности члена благочиннического совета 2-го округа Царевского уезда.<sup class="fn" data-p="10" data-n="7">7</sup></p>
+      <p>31.03.1911 награжден скуфьей.<sup class="fn" data-p="10" data-n="8">8</sup></p>
+      <p>23.08.1911 утвержден в качестве законоучителя 3-го Средне-Погроминского одноклассного училища.<sup class="fn" data-p="10" data-n="9">9</sup></p>
+      <p>03.02.1913 преподано архипастырское благословение за заботливость и усердные труды по благолепию местного храма.<sup class="fn" data-p="10" data-n="10">10</sup></p>
+      <p>18.06.1913 утвержден в должности депутата на Епархиальный съезд от 2-го благочиннического округа Царевского уезда.<sup class="fn" data-p="10" data-n="11">11</sup></p>
+      <p>28.11.1913 утвержден в должности члена благочиннического совета 2-го округа Царевского уезда.<sup class="fn" data-p="10" data-n="12">12</sup></p>
+      <p>28.11.1913 утвержден в должности кандидата к депутату на Епархиальный съезд от 2-го благочиннического округа Царевского уезда.<sup class="fn" data-p="10" data-n="13">13</sup></p>
+      <p>29.03.1917 награжден за отлично-усердную службу камилавкой.<sup class="fn" data-p="10" data-n="14">14</sup></p>
+      <p>05.09.1917 уволен за штат согласно прошению.<sup class="fn" data-p="10" data-n="15">15</sup></p>
+      <p>Уехав на родину, в г. Камышин, служил священником до ареста.</p>
+      <p>01.10.1937 был арестован по обвинению в «создании контрреволюционной группы». По приговору расстрелян в составе 6 человек.</p>
+      <p>20.06.1989 реабилитирован.<sup class="fn" data-p="10" data-n="16">16</sup></p>
+    </div>
+  </div>
+</div>
+</section>
+<!-- ════════════════ XI. ОРЛОВ ════════════════ -->
+<section class="priest" id="priest-11">
+<div class="priest-inner">
+  <div class="priest-photo-col">
+    <div class="photo-circle"><div class="photo-placeholder"><img src="priest_icon.svg"></div></div>
+    <p class="photo-years">Орлов<br>Иоанн Васильевич</p>
+  </div>
+  <div class="priest-bio-col">
+    <p class="priest-num">XI · Священник</p>
+    <h2 class="priest-name">Орлов<br>Иоанн Васильевич</h2>
+    <p class="priest-lifespan">Годы жизни: 1878–1922</p>
+    <div class="divider"></div>
+    <div class="priest-meta">
+      <p class="meta-places-label">Места служений<span class="meta-places-sub">(в границах Калачевской епархии Волгоградской области):</span></p>
+      <p class="meta-places-text">село Пришиб Царевского уезда (Казанская церковь);<br>село Заплавное Царевского уезда (Николаевская церковь).</p>
+    </div>
+    <div class="priest-text">
+      <p>1878 г. родился.</p>
+      <p>1900 г. окончил Астраханскую духовную семинарию по 2-му разряду.<sup class="fn" data-p="11" data-n="1">1</sup></p>
+      <p>18.08.1900 определен на вакансию диакона к церкви села Новоникольского Енотаевского уезда окончивший курс Астраханской духовной семинарии.<sup class="fn" data-p="11" data-n="2">2</sup></p>
+      <p>05.10.1902 на диаконскую вакансию в село Батаевку диакон села Новоникольского Енотаевского уезда.<sup class="fn" data-p="11" data-n="3">3</sup></p>
+      <p>02.11.1904 определен на вторую священническую вакансию к Казанской церкви села Пришиба диакон села Батаевки Царевского уезда.<sup class="fn" data-p="11" data-n="4">4</sup></p>
+      <p>27.12.1904 утвержден в должности законоучителя Пришибинского женского училища.<sup class="fn" data-p="11" data-n="5">5</sup></p>
+      <p>02.09.1905 утвержден в должности законоучителя Пришибинского одноклассного мужского училища.<sup class="fn" data-p="11" data-n="6">6</sup></p>
+      <p>12.03.1909 награжден набедренником.<sup class="fn" data-p="11" data-n="7">7</sup></p>
+      <p>01.01.1911 утвержден членом ревизионно-наблюдательного комитета по Пришибинскому церковно-свечному заводу.<sup class="fn" data-p="11" data-n="8">8</sup></p>
+      <p>14.10.1911 перемещен к Заплавинской Николаевской церкви.<sup class="fn" data-p="11" data-n="9">9</sup></p>
+      <p>01.11.1911 утвержден в должности законоучителя Заплавинского двухкомплектного училища.<sup class="fn" data-p="11" data-n="10">10</sup></p>
+      <p>02.04.1913 награжден скуфьей.<sup class="fn" data-p="11" data-n="11">11</sup></p>
+      <p>10.02.1917 объявлена благодарность епархиального начальства священнику Николаевской церкви села Заплавного Царевского уезда за расположение прихожан к пожертвованиям и заботливость о сем.<sup class="fn" data-p="11" data-n="12">12</sup></p>
+      <p>20.04.1918 награжден камилавкой.<sup class="fn" data-p="11" data-n="13">13</sup></p>
+      <p>1918 г. арестован и обвинен в антисоветской агитации.</p>
+      <p>23.11.1918 приговорен Царевской уездной ЧК к 8 месяцам лишения свободы. Освобожден из-под стражи в связи с амнистией.<sup class="fn" data-p="11" data-n="14">14</sup></p>
+      <p>1921 г. арестован по делу «об обновлении икон»<sup class="fn" data-p="11" data-n="17">17</sup> и подрыве мероприятий советской власти. Приговор: 1,5 года заключения; умер в тюрьме.</p>
+      <p>1989 г. реабилитирован по 2-му делу.<sup class="fn" data-p="11" data-n="15">15</sup></p>
+      <p>1994 г. реабилитирован по 1-му делу.<sup class="fn" data-p="11" data-n="16">16</sup></p>
+    </div>
+  </div>
+</div>
+</section>
+<!-- ════════════════ XII. ПОВИТУХИН ════════════════ -->
+<section class="priest" id="priest-12">
+<div class="priest-inner">
+  <div class="priest-photo-col">
+    <div class="photo-circle"><div class="photo-placeholder"><img src="priest_icon.svg"></div></div>
+    <p class="photo-years">Повитухин<br>Никита Терентьевич</p>
+  </div>
+  <div class="priest-bio-col">
+    <p class="priest-num">XII · Священник</p>
+    <h2 class="priest-name">Повитухин<br>Никита Терентьевич</h2>
+    <p class="priest-lifespan">Годы жизни: 1884–1942</p>
+    <div class="divider"></div>
+    <div class="priest-meta">
+      <p class="meta-places-label">Места служений<span class="meta-places-sub">(в границах Калачевской епархии Волгоградской области):</span></p>
+      <p class="meta-places-text">село Пролейка Царевского уезда (Иоанно-Богословская церковь).</p>
+    </div>
+    <div class="priest-text">
+      <p>1884 г. родился в крестьянской семье.</p>
+      <p>20.05.1911 определен на псаломщическую вакансию исправляющим должность к церкви села Солодников Черноярского уезда крестьянин Никита Повитухин.<sup class="fn" data-p="12" data-n="1">1</sup></p>
+      <p>01.12.1914 утвержден в должности штатного псаломщика на занимаемом месте и.д. псаломщика церкви села Солодники Черноярского уезда Никита Повитухин.<sup class="fn" data-p="12" data-n="2">2</sup></p>
+      <p>15.07.1915 назначен к рукоположению во диакона с оставлением на псаломщической вакансии псаломщик церкви села Солодников Черноярского уезда Никита Повитухин.<sup class="fn" data-p="12" data-n="3">3</sup></p>
+      <p>06.05.1917 определен на диаконскую вакансию к церкви села Пролейка Царевского уезда, состоящий на псаломщической вакансии при церкви села Солодники Черноярского уезда диакон Никита Повитухин.<sup class="fn" data-p="12" data-n="4">4</sup></p>
+      <p>07.08.1917 назначен на священническую вакансию к церкви села Пролейки Царевского уезда диакон той же церкви Никита Повитухин.<sup class="fn" data-p="12" data-n="5">5</sup></p>
+      <p>…</p>
+      <p>28.10.1938 арестован в Астрахани бывший благочинный священник Никита Повитухин,<sup class="fn" data-p="12" data-n="6">6</sup> по обвинению в принадлежности к антисоветской организации.</p>
+      <p>09.04.1939 приговорен Астраханским окрсудом к 8 годам лишения свободы.</p>
+      <p>1993 г. реабилитирован.<sup class="fn" data-p="12" data-n="7">7</sup></p>
+      <p>1942 г. скончался в лагере.<sup class="fn" data-p="12" data-n="8">8</sup></p>
+    </div>
+  </div>
+</div>
+</section>
+<!-- ════════════════ XIII. РОЖДЕСТВЕНСКИЙ ════════════════ -->
+<section class="priest" id="priest-13">
+<div class="priest-inner">
+  <div class="priest-photo-col">
+    <div class="photo-circle"><img src="Рождественский%20Виссарион.png" alt="Рождественский Виссарион Васильевич"></div>
+    <p class="photo-years">Рождественский<br>Виссарион Васильевич</p>
+  </div>
+  <div class="priest-bio-col">
+    <p class="priest-num">XIII · Священник</p>
+    <h2 class="priest-name">Рождественский<br>Виссарион Васильевич</h2>
+    <p class="priest-lifespan">Годы жизни: 1869–21.11.1937</p>
+    <div class="divider"></div>
+    <div class="priest-meta">
+      <p class="meta-places-label">Места служений<span class="meta-places-sub">(в границах Калачевской епархии Волгоградской области):</span></p>
+      <p class="meta-places-text">село Пришиб Царевского уезда (Троицкая церковь);<br>село Верхне-Ахтубинское Царевского уезда (Николаевская церковь).</p>
+    </div>
+    <div class="priest-text">
+      <p>1869 г. родился в семье священника Василия Феодоровича Рождественского в селе Доброе Лебедянского уезда Тамбовской губернии (ныне Липецкая область).</p>
+      <p>1889 г. не закончив Тамбовскую духовную семинарию, уволился из 2 класса III отделения.<sup class="fn" data-p="13" data-n="1">1</sup></p>
+      <p>07.10.1890 определен псаломщиком бывший воспитанник Тамбовской духовной семинарии к Верхне-Хуторской Покровской церкви Царевского уезда.<sup class="fn" data-p="13" data-n="2">2</sup></p>
+      <p>18.05.1898 определяется на вакансию диакона к Троицкой церкви села Пришиба.<sup class="fn" data-p="13" data-n="3">3</sup></p>
+      <p>18.03.1904 перемещен на священническую вакансию к церкви села Верхне-Ахтубинского.<sup class="fn" data-p="13" data-n="4">4</sup></p>
+      <p>1910 г., март. Награжден набедренником.<sup class="fn" data-p="13" data-n="5">5</sup></p>
+      <p>17.07.1915 утвержден депутатом на Епархиальный съезд духовенства и церковных старост от 2-го округа Царевского уезда.<sup class="fn" data-p="13" data-n="6">6</sup></p>
+      <p>03.06.1916 утвержден в должности члена благочиннического совета 2-го округа Царевского уезда.<sup class="fn" data-p="13" data-n="7">7</sup></p>
+      <p>1921 г. первый арест по делу «об обновлении икон»<sup class="fn" data-p="13" data-n="8">8</sup> и подрыве мероприятий советской власти.</p>
+      <p>06.11.1921 был освобожден по амнистии ВЦИК.</p>
+      <p>1925–1935 служил священником во Владимировском (ныне Ахтубинском) районе.<sup class="fn" data-p="13" data-n="11">11</sup></p>
+      <p>1935–1937 служил священником в поселке Джаныбек Западно-Казахстанской области (до революции этот поселок находился в Царевском уезде).<sup class="fn" data-p="13" data-n="12">12</sup></p>
+      <p>05.09.1937 арестован Джаныбекским РО НКВД по Западно-Казахстанской области по статьям обвинения 58–10, 58–13 УК РСФСР.</p>
+      <p>20.11.1937 приговорен Тройкой УНКВД по Западно-Казахстанской области к ВМН (расстрелу).</p>
+      <p>21.11.1937 в 00:50 приговор приведен в исполнение.<sup class="fn" data-p="13" data-n="13">13</sup></p>
+      <p>26.04.1989 реабилитирован Прокуратурой Западно-Казахстанской области по Указу ПВС СССР от 16.01.1989.<sup class="fn" data-p="13" data-n="10">10</sup></p>
+      <p>Семья:</p>
+      <p>Жена: Александра Сергеевна.</p>
+      <p>Дети: Сергей (1899 г.р.), Григорий (1904 г.р.), Александра (1905 г.р.), Мария (1909 г.р.).</p>
+    </div>
+  </div>
+</div>
+</section>
+<!-- ════════════════ XIV. САБЛИН ════════════════ -->
+<section class="priest" id="priest-14">
+<div class="priest-inner">
+  <div class="priest-photo-col">
+    <div class="photo-circle"><img src="Саблин%20Евфимий.png" alt="Саблин Евфимий Никитич"></div>
+    <p class="photo-years">Саблин<br>Евфимий Никитич</p>
+  </div>
+  <div class="priest-bio-col">
+    <p class="priest-num">XIV · Священник</p>
+    <h2 class="priest-name">Саблин<br>Евфимий Никитич</h2>
+    <p class="priest-lifespan">Годы жизни: 1869–1937</p>
+    <div class="divider"></div>
+    <div class="priest-meta">
+      <p class="meta-places-label">Места служений<span class="meta-places-sub">(в границах Калачевской епархии Волгоградской области):</span></p>
+      <p class="meta-places-text">село Пришиб Царевского уезда (Троицкая церковь);<br>село Заплавное Царевского уезда (Покровская церковь).</p>
+    </div>
+    <div class="priest-text">
+      <p>1869 г. родился в крестьянской семье в с. Русаново Борисоглебского уезда Тамбовской губернии (ныне Воронежская область).</p>
+      <p>18.07.1899 определен на диаконскую вакансию к Успенской церкви станицы Копановской Енотаевского уезда учитель Евфимий Саблин.<sup class="fn" data-p="14" data-n="1">1</sup></p>
+      <p>08.11.1900 перемещен на диаконское место в село Никольское Енотаевского уезда.<sup class="fn" data-p="14" data-n="2">2</sup></p>
+      <p>05.08.1901 перемещен к Николаевской церкви слободы Капустина Яра Царевского уезда.<sup class="fn" data-p="14" data-n="3">3</sup></p>
+      <p>07.05.1903 назначен к рукоположению во священника Троицкой церкви села Пришиба Царевского уезда.<sup class="fn" data-p="14" data-n="4">4</sup></p>
+      <p>07.10.1906 назначен на должность смотрителя Пришибинского церковно-свечного склада.<sup class="fn" data-p="14" data-n="5">5</sup></p>
+      <p>12.10.1907 утвержден в должности законоучителя Пришибинского двухклассного министерского училища.<sup class="fn" data-p="14" data-n="6">6</sup></p>
+      <p>09.11.1907 перемещен к Покровской церкви села Заплавного Царевского уезда.<sup class="fn" data-p="14" data-n="7">7</sup></p>
+      <p>01.04.1908 награжден набедренником.<sup class="fn" data-p="14" data-n="8">8</sup></p>
+      <p>01.03.1910 утвержден в должности окружного миссионера 3-го миссионерского участка 2-го Царевского округа.<sup class="fn" data-p="14" data-n="9">9</sup></p>
+      <p>06.10.1910 при посещении преосвященным Арсением, епископом Царевским, викарием Астраханской епархии села Заплавного произнес приветственную речь, опубликованную в АЕВ: «С. Заплавное Царевского уезда. Религиозно-нравственное состояние прихода»,<sup class="fn" data-p="14" data-n="10">10</sup> в которой высказал мысль о построении в селе третьего храма, так как Покровский храм уже давно не вмещал всех желающих, и ходатайствовал о разрешении на постройку храма в месте, известном как «Назаркина грива».<sup class="fn" data-p="14" data-n="11">11</sup> Революция и Гражданская война не позволили осуществить эту идею.<sup class="fn" data-p="14" data-n="12">12</sup></p>
+      <p>21.12.1912 награжден скуфьей.<sup class="fn" data-p="14" data-n="13">13</sup></p>
+      <p>30.05.1916 утвержден в должности кандидата к депутату на Епархиальный съезд духовенства и церковных старост от 2-го Царевского округа.<sup class="fn" data-p="14" data-n="14">14</sup></p>
+      <p>1921 г. — иерей села Заплавного Ленинского уезда арестован по делу «об обновлении икон»<sup class="fn" data-p="14" data-n="15">15</sup> и подрыве мероприятий советской власти. Приговорен к 1,5 годам тюрьмы. Реабилитирован в 1989 г.</p>
+      <p>В феврале 1935 года арестован как священник Казанской церкви Сталинграда. За участие в контрреволюционной группировке согласно протоколу особого совещания от 13 сентября 1935 года сослан на три года в Красноярский край.<sup class="fn" data-p="14" data-n="16">16</sup></p>
+      <p>1937 г. — снова арестован по новому месту проживания: Красноярский край, Новоселовский район, поселок городского типа Новоселово.</p>
+      <p>29.12.1937 приговорен Тройкой при УНКВД Красноярского края к ВМН (расстрелу).</p>
+      <p>03.06.1968 реабилитирован.<sup class="fn" data-p="14" data-n="17">17</sup></p>
+    </div>
+  </div>
+</div>
+</section>
+<!-- ════════════════ XV. СОКОЛОВ ════════════════ -->
+<section class="priest" id="priest-15">
+<div class="priest-inner">
+  <div class="priest-photo-col">
+    <div class="photo-circle"><div class="photo-placeholder"><img src="priest_icon.svg"></div></div>
+    <p class="photo-years">Соколов<br>Иоанн Алексеевич</p>
+  </div>
+  <div class="priest-bio-col">
+    <p class="priest-num">XV · Священник</p>
+    <h2 class="priest-name">Соколов<br>Иоанн Алексеевич</h2>
+    <p class="priest-lifespan">Годы жизни: 1871–10.03.1938</p>
+    <div class="divider"></div>
+    <div class="priest-meta">
+      <p class="meta-places-label">Места служений<span class="meta-places-sub">(в границах Калачевской епархии Волгоградской области):</span></p>
+      <p class="meta-places-text">село Заплавное Царевского уезда (Покровская церковь);<br>часть Царевского уезда, ныне принадлежащая Калачевской епархии.</p>
+    </div>
+    <div class="priest-text">
+      <p>1893 г. окончил Саратовскую духовную семинарию.</p>
+      <p>14.06.1894 предоставлено диаконское место в селе Старые Пичауры Хвалынского уезда учителю Варыпаевской церковно-приходской школы Аткарского уезда, Ивану Соколову.<sup class="fn" data-p="15" data-n="1">1</sup></p>
+      <p>1903 г., июнь. Перемещен на диаконскую вакансию к Покровской церкви села Заплавного Царевского уезда диакон Саратовской епархии.<sup class="fn" data-p="15" data-n="2">2</sup></p>
+      <p>07.11.1905 определен на священническую вакансию в село Батаевку Царевского уезда диакон Заплавинской Покровской церкви того же уезда.<sup class="fn" data-p="15" data-n="3">3</sup></p>
+      <p>02.10.1906 утвержден в должности законоучителя Батаевского вновь открываемого училища Царевского уезда.<sup class="fn" data-p="15" data-n="4">4</sup></p>
+      <p>17.10.1908 перемещен согласно прошению на священническую вакансию к Успенской церкви села Нижний Хутор Царевского уезда.<sup class="fn" data-p="15" data-n="5">5</sup></p>
+      <p>19.01.1909 утвержден в должности окружного миссионера 1-го округа 3-го участка Царевского уезда.<sup class="fn" data-p="15" data-n="6">6</sup></p>
+      <p>01.10.1909 утвержден в должности законоучителя с 01.09.1909 Нижнехуторского одноклассного училища Царевского уезда.<sup class="fn" data-p="15" data-n="7">7</sup></p>
+      <p>18.03.1910 награжден набедренником.<sup class="fn" data-p="15" data-n="8">8</sup></p>
+      <p>18.11.1910 назначен временно исправлять должность епархиального миссионера 3-го участка Царевского уезда с оставлением в должности приходского священника, окружной миссионер 1-го округа Царевского уезда и священник церкви с. Нижнего Хутора.<sup class="fn" data-p="15" data-n="9">9</sup></p>
+      <p>23.12.1910 награжден набедренником за миссионерские труды.<sup class="fn" data-p="15" data-n="10">10</sup></p>
+      <p>28.03.1911 утвержден в должности члена благочиннического совета 1-го округа Царевского уезда.<sup class="fn" data-p="15" data-n="11">11</sup></p>
+      <p>09.06.1911 уволен от временной должности епархиального миссионера 3-го участка Царевского уезда, оставлен в должности окружного миссионера 1-го округа Царевского уезда.<sup class="fn" data-p="15" data-n="12">12</sup></p>
+      <p>21.04.1914 утвержден в звании депутата на предстоящий епархиальный съезд духовенства и церковных старост от 1-го округа Царевского уезда.<sup class="fn" data-p="15" data-n="13">13</sup></p>
+      <p>15.03.1915 награжден скуфьей священник церкви села Успенского (Нижний Хутор) Царевского уезда.<sup class="fn" data-p="15" data-n="14">14</sup></p>
+      <p>06.07.1915 утвержден в звании депутата по 1-му и 2-му округам Царевского уезда на предстоящий епархиальный съезд духовенства и церковных старост.<sup class="fn" data-p="15" data-n="15">15</sup></p>
+      <p>07.07.1915 утвержден в должности члена благочиннического совета 1 округа Царевского уезда.<sup class="fn" data-p="15" data-n="16">16</sup></p>
+      <p>1916/1917 гг. священник, настоятель Успенской церкви села Успенское (Нижний Хутор) Царевского уезда, законоучитель Успенского (Нижне-Хуторского) одноклассного министерского училища, Нижнехуторской смешанной школы грамоты.<sup class="fn" data-p="15" data-n="17">17</sup></p>
+      <p>1938 г. священник, проживал в Астрахани. Арестован и обвинен в «антисоветской агитации».</p>
+      <p>14.02.1938 приговорен Тройкой при УНКВД Сталинградской области по обвинению в антисоветской агитации.</p>
+      <p>10.03.1938 расстрелян.</p>
+      <p>1989 г. реабилитирован.<sup class="fn" data-p="15" data-n="18">18</sup></p>
+    </div>
+  </div>
+</div>
+</section>
+<!-- ════════════════ XVI. СТЕФАНОВСКИЙ ════════════════ -->
+<section class="priest" id="priest-16">
+<div class="priest-inner">
+  <div class="priest-photo-col">
+    <div class="photo-circle"><img src="Стефановский%20Дмитрий.png" alt="Стефановский Дмитрий Андреевич"></div>
+    <p class="photo-years">Стефановский<br>Дмитрий Андреевич</p>
+  </div>
+  <div class="priest-bio-col">
+    <p class="priest-num">XVI · Священник</p>
+    <h2 class="priest-name">Стефановский<br>Дмитрий Андреевич</h2>
+    <p class="priest-lifespan">Годы жизни: 1863–19.08.1930</p>
+    <div class="divider"></div>
+    <div class="priest-meta">
+      <p class="meta-places-label">Места служений<span class="meta-places-sub">(в границах Калачевской епархии Волгоградской области):</span></p>
+      <p class="meta-places-text">село Средне-Ахтубинское Царевского уезда (Покровская церковь).</p>
+    </div>
+    <div class="priest-text">
+      <p>Отец Димитрий Андреевич Стефановский родился в 1863 году в селе Масловка Усманского уезда Тамбовской губернии в семье священника.</p>
+      <p>1887 г. окончил Тамбовскую духовную семинарию по 2-му разряду.<sup class="fn" data-p="16" data-n="1">1</sup></p>
+      <p>По окончании Тамбовской духовной семинарии был рукоположен в сан дьякона, а позже и священника, и проходил служение в различных приходах Тамбовской епархии.</p>
+      <p>22.06.1909 был принят на службу в Астраханскую епархию и определен на священническую вакансию к Покровской церкви села Средне-Ахтубинского Царевского уезда.<sup class="fn" data-p="16" data-n="2">2</sup></p>
+      <p>19.01.1911 утвержден в должности члена благочиннического совета 2-го округа Царевского уезда.<sup class="fn" data-p="16" data-n="3">3</sup></p>
+      <p>18.09.1911 утвержден в должности законоучителя второго начального училища села Средне-Ахтубинского.<sup class="fn" data-p="16" data-n="4">4</sup></p>
+      <p>14.03.1912 удостоен награждения наперсным крестом.<sup class="fn" data-p="16" data-n="5">5</sup></p>
+      <p>23.04.1915 перемещен к Смоленской церкви села Камызяк Астраханского уезда.<sup class="fn" data-p="16" data-n="6">6</sup></p>
+      <p>15.06.1915 утвержден в должности законоучителя Камызякского мужского начального училища.<sup class="fn" data-p="16" data-n="7">7</sup></p>
+      <p>18.06.1915 утвержден в должности кандидата к членам благочиннического совета 3-го округа Астраханского уезда.<sup class="fn" data-p="16" data-n="8">8</sup></p>
+      <p>14.05.1916 перемещен по прошению на предпоследнюю священническую вакансию при Успенском кафедральном соборе г. Астрахани.<sup class="fn" data-p="16" data-n="9">9</sup></p>
+      <p>19.09.1916 утвержден в должности законоучителя 13-го женского училища г. Астрахани.<sup class="fn" data-p="16" data-n="10">10</sup></p>
+      <p>05.02.1918 ключарь Успенского кафедрального собора г. Астрахани.</p>
+      <p>Был возведен в сан протоиерея.</p>
+      <p>1919, май – 1923 г. — и.о. настоятеля Успенского кафедрального собора г. Астрахани.</p>
+      <p>27.11.1922 Особая Комиссия Астраханского Губернского революционного трибунала выдвинула обвинение «сопротивление изъятию церковных ценностей» и вынесла приговор: 2 года лишения свободы, который заменен был на 2 года лишения свободы условно.</p>
+      <p>1923, лето — протоиерей Вознесенской Единоверческой церкви г. Астрахани.</p>
+      <p>1923, сентябрь — Дмитрий был арестован по бессмысленному обвинению, подготовленному обновленцами: «распространение контрреволюционной литературы, торговля мощами Иосифа убиенного». Приговор: 1 год тюремного заключения. Вскоре он был амнистирован, отсидев в тюрьме 3,5 месяца (с сентября по декабрь).</p>
+      <p>1923, декабрь – 1926, ноябрь — протоиерей Покровской церкви г. Астрахани, при этом в должности секретаря правящего Астраханского епископа Фаддея (Успенского) и ключаря собора.</p>
+      <p>1926, ноябрь – 12.09.1929 (день ареста) — протоиерей в Иоанно-Златоустовской церкви в Астрахани в должности внештатного бесприходного священника, продолжал выполнять обязанности секретаря епархии.</p>
+      <p>03.01.1930 Особое Совещание при Коллегии ОГПУ СССР вынесла приговор всем астраханским священнослужителям, которые обвинялись вместе с отцом Дмитрием: 3 года высылки в Северный край через ПП ОГПУ по обвинению в «антисоветская агитация, создание контрреволюционной церковной организации, распространение провокационных слухов о войне и гибели Советской власти». При этом не обращая внимания на заключение медкомиссии о здоровье отца Дмитрия: «Может следовать во все города, кроме местности с северным суровым климатом».</p>
+      <p>01.03.1930 заключенных этапом вывели из тюрьмы и погнали через весь город к железнодорожному вокзалу и, погрузив в телячьи вагоны, отправили на Север, в Усть-Цильму, один из районных центров Коми АССР.</p>
+      <p>19.08.1930 отец Дмитрий скончался от истощения и тифа в Печерской больнице в поселке Усть-Цильме и был погребен в общей могиле, куда сваливали всех умерших заключенных.<sup class="fn" data-p="16" data-n="11">11</sup></p>
+      <p>1989 г. реабилитирован.<sup class="fn" data-p="16" data-n="12">12</sup></p>
+    </div>
+  </div>
+</div>
+</section>
+<!-- ════════════════ XVII. ЧЕРНЯЕВ ════════════════ -->
+<section class="priest" id="priest-17">
+<div class="priest-inner">
+  <div class="priest-photo-col">
+    <div class="photo-circle"><div class="photo-placeholder"><img src="priest_icon.svg"></div></div>
+    <p class="photo-years">Черняев<br>Иоанн Петрович</p>
+  </div>
+  <div class="priest-bio-col">
+    <p class="priest-num">XVII · Священник</p>
+    <h2 class="priest-name">Черняев<br>Иоанн Петрович</h2>
+    <p class="priest-lifespan">Годы жизни: 1878–12.03.1938</p>
+    <div class="divider"></div>
+    <div class="priest-meta">
+      <p class="meta-places-label">Места служений<span class="meta-places-sub">(в границах Калачевской епархии Волгоградской области):</span></p>
+      <p class="meta-places-text">село Пришиб Царевского уезда (Казанская церковь).</p>
+    </div>
+    <div class="priest-text">
+      <p>1878 г. родился в семье священника Петра Николаевича Черняева (1833–1898), священнического сына, двоюродный брат священника Михаила Павлиновича Черняева (1875–?).</p>
+      <p>1900 г. окончил Астраханскую духовную семинарию по 2-му разряду.<sup class="fn" data-p="17" data-n="1">1</sup></p>
+      <p>10.05.1902 определен на диаконскую вакансию в село Верхний Хутор Царевского уезда окончивший курс Астраханской духовной семинарии.<sup class="fn" data-p="17" data-n="2">2</sup></p>
+      <p>15.09.1903 перемещен на диаконскую вакансию к Дмитриевской церкви села Болхун Енотаевского уезда.<sup class="fn" data-p="17" data-n="3">3</sup></p>
+      <p>25.10.1907 определен на священническую вакансию к Казанской церкви села Пришиба Царевского уезда.<sup class="fn" data-p="17" data-n="4">4</sup></p>
+      <p>28.12.1907 утвержден в должности законоучителя Пришибинского двухклассного министерского училища.<sup class="fn" data-p="17" data-n="5">5</sup></p>
+      <p>23.12.1911 утвержден в должности кандидата к членам благочиннического совета 2-го округа Царевского уезда.<sup class="fn" data-p="17" data-n="6">6</sup></p>
+      <p>12.03.1912 награжден набедренником.<sup class="fn" data-p="17" data-n="7">7</sup></p>
+      <p>28.12.1913 утвержден в должности члена ревизионного комитета Пришибинского церковно-свечного склада.<sup class="fn" data-p="17" data-n="8">8</sup></p>
+      <p>03.06.1916 утвержден в должности кандидата к члену благочиннического совета 2-го округа Царевского уезда.<sup class="fn" data-p="17" data-n="9">9</sup></p>
+      <p>20.07.1916 перемещен на священническую вакансию к церкви села Удачного Енотаевского уезда.<sup class="fn" data-p="17" data-n="10">10</sup></p>
+      <p>20.04.1918 награжден скуфьей.<sup class="fn" data-p="17" data-n="11">11</sup></p>
+      <p>…</p>
+      <p>1938 г. арестован священник, проживающий в селе Удачное Харабалинского (ныне Ахтубинского) района, по обвинению в антисоветской агитации.</p>
+      <p>14.02.1938 приговорен Тройкой при УНКВД Сталинградской области к ВМН.</p>
+      <p>12.03.1938 расстрелян.</p>
+      <p>1989 г. реабилитирован.<sup class="fn" data-p="17" data-n="12">12</sup></p>
+    </div>
+  </div>
+</div>
+</section>
+<!-- ════════════════ XVIII. ШИРШАЕВ ════════════════ -->
+<section class="priest" id="priest-18">
+<div class="priest-inner">
+  <div class="priest-photo-col">
+    <div class="photo-circle"><img src="Ширшаев%20Михаил.png" alt="Ширшаев Михаил Иоакимович"></div>
+    <p class="photo-years">Ширшаев<br>Михаил Иоакимович</p>
+  </div>
+  <div class="priest-bio-col">
+    <p class="priest-num">XVIII · Священник</p>
+    <h2 class="priest-name">Ширшаев<br>Михаил Иоакимович</h2>
+    <p class="priest-lifespan">Годы жизни: 11.01.1885–1933?</p>
+    <div class="divider"></div>
+    <div class="priest-meta">
+      <p class="meta-places-label">Места служений<span class="meta-places-sub">(в границах Калачевской епархии Волгоградской области):</span></p>
+      <p class="meta-places-text">село Колобовка Царевского уезда (Михаило-Архангельская церковь);<br>село Большие Чапурники Черноярского уезда (Рождество-Богородицкая церковь);<br>село Пришиб Царевского уезда Астраханской губернии / г. Ленинск Ленинского уезда Царицынской губернии (Покровская церковь).</p>
+    </div>
+    <div class="priest-text">
+      <p>11.01.1885 родился в семье небогатого купца родом из крестьян, Иакинфа Ширшаева<sup class="fn" data-p="18" data-n="2">2</sup> и его жены Анны в селе Дубовое Самарской губернии. В 1888 г. Иакинф Ширшаев умер, оставив Анну вдовой с двумя сыновьями: старшим Иоанном (1874–?) и младшим — Михаилом. Судя по всему, мать с двумя сыновьями переехала на жительство в Астрахань. Иоанн как астраханский мещанин в 1894 году стал псаломщиком церкви станицы Дурновской<sup class="fn" data-p="18" data-n="3">3</sup>, а в 1902 г. рукоположен во диакона<sup class="fn" data-p="18" data-n="4">4</sup>.</p>
+      <p>1896 г. закончил Дурновское станичное училище Астраханского казачьего войска.</p>
+      <p>1902 г. окончил курс ремесленного училища Астраханского благотворительного общества.</p>
+      <p>28.11.1906 выдержал экзамен для получения удостоверения в приобретении им познаний псаломщику потребных.<sup class="fn" data-p="18" data-n="5">5</sup></p>
+      <p>1906 г. Михаил женился на сироте, дочери почтмейстера Михаила Пурпурова, Лидии (1889–?), воспитаннице протоиерея Иоанна Павловича Нигровского, состоявшего в дальнем родстве с четой Пурпуровых. У Михаила и Лидии родился сын Дмитрий, умерший через 9 месяцев от скарлатины. В 1910 г. родилась дочь Ксения, в 1912 г. — сын Серафим.</p>
+      <p>13.02.1907 допущен к исправлению должности псаломщика при Михаило-Архангельской церкви слободы Рахинки астраханский мещанин Михаил Ширшаев.<sup class="fn" data-p="18" data-n="6">6</sup></p>
+      <p>14/22.08.1907 перемещен согласно прошению на псаломщическую вакансию к церкви села Промысловки Астраханского уезда.<sup class="fn" data-p="18" data-n="7">7</sup></p>
+      <p>05.10.1909 выдержал экзамен для получения сана диакона.<sup class="fn" data-p="18" data-n="8">8</sup></p>
+      <p>12.10.1909 назначен к посвящению во диакона с оставлением на псаломщической вакансии села Промысловки Астраханского уезда и.д. псаломщика того же села Михаил Ширшаев.<sup class="fn" data-p="18" data-n="9">9</sup></p>
+      <p>17.10.1909 рукоположен в сан диакона.<sup class="fn" data-p="18" data-n="10">10</sup></p>
+      <p>23.07.1912 определен на диаконскую вакансию к церкви села Чапурников Черноярского уезда состоящий на псаломщической вакансии при церкви села Промысловки Астраханского уезда диакон Михаил Ширшаев.<sup class="fn" data-p="18" data-n="11">11</sup></p>
+      <p>24.09.1912 перемещен на диаконскую вакансию к церкви села Колобовки Царевского уезда диакон церкви села Чапурников Черноярского уезда Михаил Ширшаев согласно прошению.<sup class="fn" data-p="18" data-n="12">12</sup></p>
+      <p>17.04.1916 перемещен на диаконскую вакансию к церкви села Бахтемировки Астраханского уезда диакон церкви села Колобовки Царевского уезда Михаил Ширшаев согласно прошению.<sup class="fn" data-p="18" data-n="13">13</sup></p>
+      <p>Революцию и гражданскую войну Ширшаев встретил по своему месту службы.</p>
+      <p>Далее, вероятнее всего, в 1918 г. он был рукоположен во священника к Покровской церкви села Пришиба Царевского уезда.</p>
+      <p>По данным от внучки отца Михаила (Герасимовой Лидии Павловны, дочери Ксении Михайловны, дочери отца Михаила) село, где служил отец Михаил, называлось Пришиб и было впоследствии переименовано в Ленинск. В большом селе Пришибе было 3 храма. Отец Михаил служил в Покровском храме.</p>
+      <p>Село Пришиб во время гражданской войны несколько раз переходило то к красным, то к белым.</p>
+      <p>1920 г. первый раз был арестован красными конниками во дворе собственного дома по обвинению в «антисоветской агитации» и заключен в арестный дом города Ленинска (так стало называться село Пришиб с 16.02.1919), уездного центра новой Царицынской губернии. Содержался под стражей несколько месяцев. Семью отца Михаила выселили из собственного дома, в котором устроили избу-читальню, в маленький дом в поселок Духановку (часть Ленинска (Пришиба), где и находилась Покровская церковь).</p>
+      <p>Отец Михаил укрывал в своем доме красных во время прихода белых. Служил иногда в отдаленных селах, семья часто меняла место жительства.</p>
+      <p>1920 г. второй раз был арестован красными по ложному обвинению в выдаче своего постояльца-красногвардейца белым во время захвата ими города Ленинска. Красногвардеец, которого прятал у себя отец Михаил, был арестован белыми, но остался жив. Это спасло жизнь отцу Михаилу, иначе его расстреляли бы.</p>
+      <p>1921–1922 гг. отец Михаил несколько раз был под следствием по обвинению в «антисоветской агитации».</p>
+      <p>1922 г. в справке, выданной Прокуратурой Волгоградской обл. 19.05.1998, значится, что местом жительства до ареста в 1922 г. было село Колобовка.</p>
+      <p>28.04.1922 Царицынский губернский революционный трибунал выдвинул обвинение в подрыве советской власти по делу «об обновлении икон»,<sup class="fn" data-p="18" data-n="14">14</sup> тайном преподавании Закона Божия детям. Приговор: 1 год лишения свободы, освободить по амнистии.</p>
+      <p>Групповое дело «Дело священника Розальева и др., г. Царицын, 1922 г.»</p>
+      <p>К общему обвинению вместе со священником Розальевым (см. Розалиев (Розальев) Владимир Иоаннович) отцу Михаилу еще предъявили обвинение в том, что «в период массового обновления икон в конце 1920 года тайно преподавал Закон Божий в церковной сторожке».</p>
+      <p>В силу амнистии ВЦИК от 06.11.1921 г. от наказания был освобожден.</p>
+      <p>1922 г. был священником Покровской церкви села Ленинского Царицынской губернии.</p>
+      <p>После того, как отец Михаил переболел тифом, его почти на год оставили в покое, хотя служил он по-старому.</p>
+      <p>09.01.1925 арест и обвинение при аресте — служение по старому церковному календарю. Отец Михаил отслужил Рождественскую службу и на третий день Рождества был арестован и препровожден в г. Царицын (с 10.04.1925 Сталинград) в тюрьму ГубЧК. Через год отца Михаила отпустили и дело аннулировали.</p>
+      <p>1926 г. отца Михаила перевели в село Батаевка Владимирского района Нижне-Волжской области и прислали к нему вторым священником обновленца.</p>
+      <p>24.12.1929 арест и обвинение при аресте — сокрытие антиминса. Антиминс не нашли и отца Михаила арестовали по делу о хищении… Это был двенадцатый и последний арест отца Михаила за 1920–1929 гг.</p>
+      <p>09.02.1930 тройка при ПП ОГПУ по Нижне-Волжскому краю выдвинула обвинение «антисоветская агитация, хищение церковного имущества» (ст. 58–10, 58–11 УК РСФСР) по групповому делу: «дело священника Михаила Шершаева и др., Астраханская губ., 1930 г.». Приговор — 8 лет концлагерей.</p>
+      <p>Местом заключения стала тюрьма под г. Архангельском. Из тюрьмы отец Михаил изредка присылал письма. Последнее пришло в 1933 г., в котором он сообщал, что находится в тюремной больнице и что если от него не будет больше письма, то он умер. Писем больше не было…<sup class="fn" data-p="18" data-n="14">14</sup></p>
+      <p>1989 г. реабилитирован.<sup class="fn" data-p="18" data-n="15">15</sup></p>
+    </div>
+  </div>
+</div>
+</section>
+<!-- ════════════════ XIX. ЯЛЫНЫЧЕВ ════════════════ -->
+<section class="priest" id="priest-19">
+<div class="priest-inner">
+  <div class="priest-photo-col">
+    <div class="photo-circle"><div class="photo-placeholder"><img src="priest_icon.svg"></div></div>
+    <p class="photo-years">Ялынычев<br>Дмитрий Андреевич</p>
+  </div>
+  <div class="priest-bio-col">
+    <p class="priest-num">XIX · Священник</p>
+    <h2 class="priest-name">Ялынычев<br>Дмитрий Андреевич</h2>
+    <p class="priest-lifespan">Годы жизни: 25.10.1872–1920</p>
+    <div class="divider"></div>
+    <div class="priest-meta">
+      <p class="meta-places-label">Места служений<span class="meta-places-sub">(в границах Калачевской епархии Волгоградской области):</span></p>
+      <p class="meta-places-text">село Цаца Черноярского уезда (Покровская церковь);<br>село Пришиб Царевского уезда (Троицкая церковь);<br>село Верхний Балыклей Царевского уезда (Вознесенская церковь).</p>
+    </div>
+    <div class="priest-text">
+      <p>Сын крестьянина Саратовской губернии Аткарского уезда Баландинской волости и села.</p>
+      <p>1892 г. окончил Вольскую учительскую семинарию и состоял учителем министерских сельских школ (до июня 1900 г.).<sup class="fn" data-p="19" data-n="1">1</sup></p>
+      <p>06.09.1899 определен на псаломщическую вакансию в село Валуевку Черноярского уезда исправляющим должность учитель Старицкого сельского училища.<sup class="fn" data-p="19" data-n="2">2</sup></p>
+      <p>07.11.1899 отчислен от псаломщического места в селе Валуевке Черноярского уезда за неявкой к месту службы.<sup class="fn" data-p="19" data-n="3">3</sup></p>
+      <p>19.02.1900 как учитель одноклассного сельского министерского училища, состоящий в запасе армии, подал прошение о предоставлении ему диаконского места.</p>
+      <p>26.02.1900 в прошении Астраханским Архиепископом было отказано и указано, к сведению «кандидатов на священнослужительские места (священников и диаконов), что лица, не окончившие курса учения в духовных училищах, или не учившиеся в духовном училище, хотя бы окончили гимназию и другие училища министерства, в случае зачисления их в запас армии, не могут быть возводимы в священный сан диакона и иерея без особого ходатайства пред военным министром об исключении тех лиц из запаса армии».<sup class="fn" data-p="19" data-n="4">4</sup></p>
+      <p>20.06.1900 допущен исправлять псаломщические обязанности при Астраханской Михаило-Архангельской церкви учитель министерского одноклассного училища.<sup class="fn" data-p="19" data-n="5">5</sup></p>
+      <p>01.09.1900 назначен Астраханским уездным отделением Училищного совета учителем пения к местной церковной школе.<sup class="fn" data-p="19" data-n="6">6</sup></p>
+      <p>06.05.1902 определен на диаконскую вакансию в село Цаца Черноярского уезда и.д. псаломщика при Астраханской Михаило-Архангельской церкви.<sup class="fn" data-p="19" data-n="7">7</sup></p>
+      <p>07.12.1905 перемещен согласно прошению на диаконскую вакансию к Черноярскому собору диакон села Цаца Черноярского уезда.<sup class="fn" data-p="19" data-n="8">8</sup></p>
+      <p>14.10.1907 перемещен на диаконскую вакансию к Троицкой церкви села Пришиба Царевского уезда.<sup class="fn" data-p="19" data-n="9">9</sup></p>
+      <p>08.08.1909 допущен к исправлению должности смотрителя Астраханского епархиального свечного завода диакон Троицкой церкви села Пришиба Царевского уезда.<sup class="fn" data-p="19" data-n="10">10</sup></p>
+      <p>20.09.1909 причислен к штату Входоиерусалимской церкви г. Астрахани на вакансию псаломщика смотритель Астраханского епархиального свечного завода диакон Дмитрий Ялынычев.<sup class="fn" data-p="19" data-n="11">11</sup></p>
+      <p>10.12.1912 назначен на священническую вакансию второго штата Вознесенской церкви села Балыклей Царевского уезда смотритель Астраханского епархиального свечного завода, диакон Дмитрий Ялынычев.<sup class="fn" data-p="19" data-n="12">12</sup></p>
+      <p>17.11.1913 перемещен согласно прошению к церкви села Пришиба Енотаевского уезда.<sup class="fn" data-p="19" data-n="13">13</sup></p>
+      <p>09.01.1914 утвержден в должности законоучителя Пришибинских первого и второго мужских начальных училищ Енотаевского уезда с 01.01.1914.<sup class="fn" data-p="19" data-n="14">14</sup></p>
+      <p>27.05.1916 уволен от должности законоучителя Пришибинских первого и второго мужских начальных училищ Енотаевского уезда.<sup class="fn" data-p="19" data-n="15">15</sup></p>
+      <p>28.04.1917 перемещен согласно прошению на священническую вакансию к церкви села Цаца Черноярского уезда.<sup class="fn" data-p="19" data-n="16">16</sup></p>
+      <p>По сообщению правнука, Виктора Викторовича Комягина, дальнейшая жизнь его прадеда была следующей:</p>
+      <p>1919 г. во время отступления Белой армии отказался уходить с ней, сказав: «Как же без меня будут прихожане?»</p>
+      <p>1920 г., январь-февраль. Село Цаца Черноярского уезда новой Царицынской губернии было захвачено бандитами. Схватив отца Димитрия, они требовали от него ехать с ними, но он отказался. За это он был ими утоплен в проруби в р. Цаца, вырубленной в виде креста. На руках у жены осталось четверо детей.<sup class="fn" data-p="19" data-n="17">17</sup></p>
+      <p>Жена: Ольга Андреевна Архангельская (1878–?), дочь потомственного почетного гражданина.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+</div><!-- /priests -->
+
+<footer>
+  <p class="footer-cross">✛</p>
+  <p class="footer-text">
+    Источник: Забытые судьбы : Памятная книга священнослужителей Царевского и Черноярского уездов<br>
+    Астраханской епархии (в границах Калачевской епархии Волгоградской митрополии) :<br>
+    Биографический справочник : Конец XVIII – начало XX вв.<br>
+    По благословению епископа Калачевского и Палласовского Иоанна<br>
+    Авт.-сост.: А.&nbsp;А.&nbsp;Клушин, И.&nbsp;О.&nbsp;Будков. Волгоград, 2016
+  </p>
+  <p class="footer-ornament">✦ ✦ ✦</p>
+</footer>
+
+<!-- FOOTNOTE POPUP -->
+<div id="fnPopup" class="fn-popup" hidden>
+  <button class="fn-popup-close" id="fnClose" aria-label="Закрыть">×</button>
+  <p class="fn-popup-num" id="fnNum"></p>
+  <p id="fnText"></p>
+</div>
+
+<!-- Mobile footnote bottom sheet -->
+<div class="fn-sheet-overlay" id="fnSheetOverlay">
+  <div class="fn-sheet">
+    <div class="fn-sheet-grip"></div>
+    <div class="fn-sheet-num" id="fnSheetNum"></div>
+    <div class="fn-sheet-text" id="fnSheetText"></div>
+  </div>
+</div>
+
+<script>
+const FN = {
+  '1': {
+    '1':'АЕВ, 1895, № 12, с. 126.',
+    '2':'АЕВ, 1895, № 17, с. 230.',
+    '3':'АЕВ, 1895, № 21, с. 280–281.',
+    '4':'АЕВ, 1896, № 9, с. 387.',
+    '5':'АЕВ, 1896, № 18, с. 728.',
+    '6':'АЕВ, 1898, № 10, с. 369.',
+    '7':'АЕВ, 1899, № 8, с. 364.',
+    '8':'АЕВ, 1899, № 19, с. 903.',
+    '9':'АЕВ, 1899, № 21, с. 1029–1030.',
+    '10':'АЕВ, 1902, № 3, с. 105.',
+    '11':'АЕВ, 1905, № 7, с. 305.',
+    '12':'АЕВ, 1906, № 7, с. 336.',
+    '13':'АЕВ, 1908, № 17, с. 154.',
+    '14':'АЕВ, 1909, № 2, с. 12–13.',
+    '15':'АЕВ, 1910, № 3, с. 15.',
+    '16':'ПКАГ на 1911 год. Астрахань, 1911, сс. 213, 214, 218.',
+    '17':'АЕВ, 1911, № 18, с. 159.',
+    '18':'АЕВ, 1912, № 14, с. 64–65.',
+    '19':'ПКАГ на 1912 год. Астрахань, 1912, сс. 213, 219, 223, 229; ПКАГ на 1913 год. Астрахань, 1913, сс. 234, 239, 250; ПКАГ на 1914 год. Астрахань, 1914, сс. 249, 256, 261, 264; ПКАГ на 1915 год. Астрахань, 1915, сс. 191, 196, 201; ПКАГ на 1916/1917 годы. Астрахань, 1916, сс. 75, 165, 173.',
+    '20':'АЕВ, 1915, № 20, с. 168–169.',
+    '21':'АЕВ, 1916, № 7, с. 42–43.',
+    '22':'АЕВ, 1916, № 17, с. 143.',
+    '23':'АЕВ, 1916, № 21, с. 162.',
+    '24':'АЕВ, 1916, № 28, с. 198–199.',
+    '25':'АЕВ, 1918, № 8–9, с. 13.',
+    '26':'Святые и подвижники благочестия земли Астраханской. Сост. Игумен Иосиф (Марьян). Астрахань, 2010, с. 453.',
+    '27':'Иеромонах Климент (Наумов), Д. Д. Антонов. Список репрессированных священнослужителей Волгоградской епархии // Материалы к жизнеописаниям репрессированных священнослужителей Волгоградской епархии. Выпуск 1. Волгоград, 2011, с. 113.',
+    '28':'Святые и подвижники благочестия земли Астраханской. Сост. Игумен Иосиф (Марьян). Астрахань, 2010, с. 453.',
+    '29':'Там же, с. 454.',
+    '30':'Святые и подвижники благочестия земли Астраханской. Сост. Игумен Иосиф (Марьян). Астрахань, 2010, с. 456.',
+    '31':'Святые и подвижники благочестия земли Астраханской. Сост. Игумен Иосиф (Марьян). Астрахань, 2010, с. 458; Из тьмы забвения: Книга памяти жертв политических репрессий. 1918–1954. Т. 2. Астрахань, 2003, с. 29.',
+    '32':'В 1920 году в Царицынской губернии массовый характер приобрело обновление икон. То у одного в доме обновилась икона, то у другого. Люди звали священника домой служить молебен. Икон обновлялось так много, что священники Ленинского уезда не успевали служить молебны обновленным иконам. 26 декабря из села Солодовки до г. Царева в честь обновленных икон прошел крестный ход — люди несли обновившиеся у них иконы. Вскоре после этих событий, в начале 1921 года, была арестована и частично расстреляна большая группа духовенства. Не прекращавшееся массовое обновление икон заставляло власти прибегать ко все новым репрессиям.',
+  },
+  '2': {
+    '1':'АЕВ, 1890, № 13, с. 422. В анкете в феврале 1929 г. К. Н. Богородицкий сообщает, что общее количество лет службы — 38 (Дмитриева О. А. История Свято-Никольского прихода г. Краснослободска. Ленинск, 2013, с. 89).',
+    '2':'АЕВ, 1890, № 13, с. 418–419.',
+    '3':'АЕВ, 1890, № 19, с. 642.',
+    '4':'АЕВ, 1892, № 9, с. 89.',
+    '5':'АЕВ, 1892, № 12, с. 148.',
+    '6':'АЕВ, 1893, № 17, с. 160.',
+    '7':'АЕВ, 1898, № 12, с. 453.',
+    '8':'АЕВ, 1899, № 17, с. 810.',
+    '9':'АЕВ, 1901, № 6, с. 220.',
+    '10':'АЕВ, 1902, № 15, с. 600.',
+    '11':'АЕВ, 1904, № 17, с. 710.',
+    '12':'АЕВ, 1904, № 19, с. 793.',
+    '13':'АЕВ, 1905, № 7, с. 305.',
+    '14':'АЕВ, 1906, № 14, с. 696.',
+    '15':'Саввинский В., диакон. Хутор Букатин (Царицынского станицы) // АЕВ, 1914, № 11, с. 274. Однако автор ошибся, сообщив, что о. Константин Богородицкий служил с начала строительства храма, перепутав о. Константина Николаева, служившего с освящения храма в х. Букатине (31.10.1903) с о. Константином Николаевичем Богородицким, который и заменил первого на этой службе в 1906 г. (как в официальном отделе АЕВ, так и в ПКАГ за соответствующие годы указывается Николаев и Богородицкий на соответствующих службах). Помимо этой ошибки были и опечатки: год 1903-й оказался 1902-м. А возраст священника вместо 45 лет стал на 1 год меньше.',
+    '16':'АЕВ, 1907, № 21, с. 931.',
+    '17':'АЕВ, 1913, № 18, с. 85.',
+    '18':'АЕВ, 1913, № 34, с. 202.',
+    '19':'АЕВ, 1913, № 34, с. 203.',
+    '20':'АЕВ, 1915, № 21, с. 168.',
+    '21':'АЕВ, 1917, № 4, с. 21.',
+    '22':'Там же.',
+    '23':'АЕВ, 1917, № 18, с. 152.',
+    '24':'Дмитриева О. А. Указ. соч., с. 10.',
+    '25':'Дмитриева О. А. Указ. соч., с. 96–97; Климент (Наумов), иеромонах, Антонов Д. Д. Список репрессированных священнослужителей Волгоградской епархии (Вторая часть) // Мир Православия: сб. ст. Вып. 8 / сост.: Н. Д. Барабанов, О. А. Горбань. Волгоград, 2012, с. 179–180; Иеромонах Климент (Наумов), Д. Антонов. Список репрессированных священнослужителей // Православное слово, № 12, декабрь, 2012, с. 13.',
+  },
+  '3': {
+    '1':'АЕВ, 1910, № 13, с. 119.',
+    '2':'ПКАГ на 1911 год. Астрахань, 1911, с. 193.',
+    '3':'ПКАГ на 1915 год. Астрахань, 1915, с. 200.',
+    '4':'АЕВ, 1915, № 23, с. 176.',
+    '5':'ПКАГ на 1916/1917 гг. Астрахань, 1916, с. 76.',
+    '6':'АЕВ, 1916, № 31, с. 217.',
+    '7':'В 1920 году в Царицынской губернии массовый характер приобрело обновление икон. То у одного в доме обновилась икона, то у другого. Люди звали священника домой служить молебен. Икон обновлялось так много, что священники Ленинского уезда не успевали служить молебны обновленным иконам. 26 декабря из села Солодовки до г. Царева в честь обновленных икон прошел крестный ход — люди несли обновившиеся у них иконы. Вскоре после этих событий, в начале 1921 года, была арестована и частично расстреляна большая группа духовенства. Не прекращавшееся массовое обновление икон заставляло власти прибегать ко все новым репрессиям.',
+    '8':'Редькина О. Ю. Религиозная ситуация в регионе в 1917–1986 гг.: по материалам архивов Волгоградской области // Государство и религиозные организации Нижней Волги и Дона в XX веке: сборник документов и материалов. Волгоград, 2002, с. 21.',
+    '9':'Иеромонах Климент (Наумов), Д. Антонов. Список репрессированных священнослужителей // Православное слово, № 1, январь, 2013, с. 5.',
+  },
+  '4': {
+    '1':'АЕВ, 1885, № 12, с. 212.',
+    '2':'АЕВ, 1885, № 13, с. 219.',
+    '3':'АЕВ, 1887, № 17, с. 674.',
+    '4':'АЕВ, 1887, № 21, с. 810.',
+    '5':'АЕВ, 1888, № 4, с. 174.',
+    '6':'АЕВ, 1891, № 10, с. 206–210.',
+    '7':'АЕВ, 1891, № 24, с. 525–529.',
+    '8':'АЕВ, 1891, № 24, с. 524–525.',
+    '9':'АЕВ, 1891, № 23, с. 286.',
+    '10':'АЕВ, 1892, № 23, с. 371–372.',
+    '11':'АЕВ, 1894, № 4, с. 132–133.',
+    '12':'АЕВ, 1895, № 18, с. 457–459.',
+    '13':'АЕВ, 1896, № 5, с. 225.',
+    '14':'АЕВ, 1897, № 21, с. 819–821.',
+    '15':'АЕВ, 1898, № 7, с. 243.',
+    '16':'АЕВ, 1898, № 7, с. 259.',
+    '17':'АЕВ, 1898, № 7, с. 286–288.',
+    '18':'АЕВ, 1898, № 17, с. 774–775.',
+    '19':'АЕВ, 1903, № 10, с. 450–451.',
+    '20':'АЕВ, 1903, № 23, с. 1184–1185.',
+    '21':'АЕВ, 1904, № 24, с. 1121.',
+    '22':'АЕВ, 1905, № 10, с. 431.',
+    '23':'АЕВ, 1905, № 18, с. 751.',
+    '24':'АЕВ, 1906, № 20, с. 969.',
+    '25':'АЕВ, 1910, № 8, с. 48.',
+    '26':'АЕВ, 1910, № 11, с. 62.',
+    '27':'АЕВ, 1910, № 19, с. 167.',
+    '28':'АЕВ, 1917, № 5, с. 33.',
+    '29':'АЕВ, 1917, № 5, с. 34.',
+    '30':'АЕВ, 1917, № 6, с. 44.',
+    '31':'АЕВ, 1917, № 17, с. 148.',
+    '32':'АЕВ, 1917, № 18, с. 571–572. Ошибочно указано в сноске, что Григорий Гвоздев был благочинным 1-го округа, а не 2-го, куда, собственно, и относились оба села, где служил покойный — Верхне-Погромное и Верхне-Ахтубинское.',
+  },
+  '5': {
+    '1':'АЕВ, 1902, № 13, с. 520.',
+    '2':'АЕВ, 1905, № 21, с. 882.',
+    '3':'АЕВ, 1906, № 2, с. 70.',
+    '4':'АЕВ, 1908, № 7, с. 52.',
+    '5':'АЕВ, 1910, № 6, с. 38.',
+    '6':'АЕВ, 1910, № 7, с. 43.',
+    '7':'АЕВ, 1911, № 3, с. 14.',
+    '8':'АЕВ, 1911, № 15, с. 160.',
+    '9':'АЕВ, 1912, № 31, с. 254. Опечатка, Николаевской церкви в селе Быково не было, но была Троицкая: ПКАГ на 1913 г. Астрахань, 1913, с. 241.',
+    '10':'АЕВ, 1913, № 1, с. 3.',
+    '11':'АЕВ, 1913, № 2, с. 6.',
+    '12':'АЕВ, 1913, № 34, с. 202.',
+    '13':'АЕВ, 1914, № 8, с. 51.',
+    '14':'ПКАГ на 1916/1917 гг. Астрахань, 1916, сс. 76, 171, 172.',
+    '15':'АЕВ, 1918, № 8–9, с. 15.',
+    '16':'Здесь и далее переработанная информация: Священник Евгений Агеев. Протоиерей Алексий Добронравов, настоятель Богоявленского храма станицы Перекопской // Материалы к жизнеописаниям репрессированных священнослужителей Волгоградской епархии. Выпуск 1. Волгоград, 2011, с. 65–75. См. Приложения.',
+  },
+  '6': {
+    '1':'АЕВ, 1908, № 13, с. 97.',
+    '2':'АЕВ, 1908, № 13, с. 94.',
+    '3':'АЕВ, 1909, № 4, с. 46.',
+    '4':'АЕВ, 1909, № 18, с. 207.',
+    '5':'АЕВ, 1909, № 19, с. 210.',
+    '6':'АЕВ, 1910, № 14–15, с. 134.',
+    '7':'АЕВ, 1913, № 18, с. 85.',
+    '8':'АЕВ, 1913, № 34, с. 202.',
+    '9':'АЕВ, 1914, № 32, с. 216.',
+    '10':'АЕВ, 1915, № 31, с. 228.',
+    '11':'АЕВ, 1916, № 3, с. 16.',
+    '12':'АЕВ, 1916, № 7, с. 43.',
+    '13':'АЕВ, 1916, № 9–10, с. 56–57.',
+    '14':'АЕВ, 1916, № 17–18, с. 143.',
+    '15':'АЕВ, 1918, № 8–9, с. 15.',
+    '16':'Очерки истории Астраханской епархии за 400 лет ее существования. Т. 2. Кн. 1. Очерки истории епархии за четвертое столетие ее существования с 1902 по 2002 год. Ростов-на-Дону, 2002, с. 158–159.',
+  },
+  '7': {
+    '1':'Справочная книга Саратовской епархии на 1912 год. Саратов, 1912, с. 562.',
+    '2':'АЕВ, 1893, № 19, с. 177.',
+    '3':'АЕВ, 1897, № 14, с. 510.',
+    '4':'АЕВ, 1903, № 1, с. 3.',
+    '5':'АЕВ, 1903, № 22, с. 1098.',
+    '6':'СЕВ, 1903, № 20, с. 458.',
+    '7':'СДВ, 1907, № 11, с. 13.',
+    '8':'СДВ, 1907, № 36, с. 15.',
+    '9':'СДВ, 1909, № 16, с. 10.',
+    '10':'СЕВ, 1913, № 11, с. 2.',
+    '11':'Серафим (Наумов), иеродиакон, Антонов Д. Д. Список репрессированных священнослужителей Волгоградской епархии // Мир Православия: сб. ст. Вып. 7 / сост.: Н. Д. Барабанов, О. А. Горбань. Волгоград, 2008, с. 321; Иеромонах Климент (Наумов), Д. Д. Антонов. Список репрессированных священнослужителей Волгоградской епархии // Материалы к жизнеописаниям репрессированных священнослужителей Волгоградской епархии. Выпуск 1. Волгоград, 2011, с. 121; Иеромонах Климент (Наумов), монах Силуан (Драгун), Г. М. Воротилова. Список репрессированных священнослужителей // Православное слово, № 6, июнь, 2014, с. 14.',
+  },
+  '8': {
+    '1':'09.04.1916 года переименована станица Кобылянской Второго Донского округа в Суворовскую в память великого русского полководца, генералиссимуса князя Суворова. Среди жителей станицы, исправно посещавших церковь, есть и казаки Кудиновы (Рябов С. И. Верховое донское казачество. Исторические сведения о станицах, хуторах и их жителях. Волгоград, 2014, с. 291). Станица эта памятна тем, что первой на Дону подняла восстание против большевизма 18 (31).03.1918.',
+    '2':'ПКАГ на 1906 год. Астрахань, 1906, с. 181.',
+    '3':'ПКАГ на 1907 год. Астрахань, 1907, с. 170; ПКАГ на 1908 год. Астрахань, 1908, с. 180.',
+    '4':'АЕВ, 1910, № 8, с. 316–317.',
+    '5':'АЕВ, 1907, № 24, с. 1097.',
+    '6':'ПКАГ на 1909 год. Астрахань, 1909, сс. 176, 178; ПКАГ на 1910 год. Астрахань, 1910, сс. 189, 191; ПКАГ на 1911 год. Астрахань, 1911, с. 193.',
+    '7':'АЕВ, 1909, № 24, с. 794–796.',
+    '8':'АЕВ, 1910, № 8, с. 316–322.',
+    '9':'АЕВ, 1911, № 2, с. 6–7.',
+    '10':'АЕВ, 1911, № 5, с. 32.',
+    '11':'АЕВ, 1912, № 8, с. 37.',
+    '12':'АЕВ, 1912, № 22, с. 565.',
+    '13':'АЕВ, 1913, № 6, с. 177–182.',
+    '14':'АЕВ, 1913, № 23, с. 144.',
+    '15':'ПКАГ на 1914 год. Астрахань, 1914, с. 265.',
+    '16':'АЕВ, 1914, № 26, с. 174.',
+    '17':'АЕВ, 1914, № 25, с. 597–602, № 26, с. 625–628.',
+    '18':'АЕВ, 1914, № 33, с. 765–773.',
+    '19':'АЕВ, 1915, № 2, с. 56–61, № 3, с. 87–90.',
+    '20':'ПКАГ на 1915 год. Астрахань, 1915, с. 79 (ошибочно указан 3-й участок); ПКАГ на 1916/1917 год. Астрахань, 1916, с. 69.',
+    '21':'АЕВ, 1915, № 8, с. 57.',
+    '22':'АЕВ, 1917, № 8, с. 64; с уточнением: № 10, с. 82.',
+    '23':'АЕВ, 1917, № 15, с. 134.',
+    '24':'АЕВ, 1917, № 20, с. 166.',
+    '25':'СЕВ, 1917, № 27, с. 979.',
+    '26':'СЕВ, 1917, № 28, с. 1026.',
+    '27':'Иванов С. М., Супрун В. И. Православие на волгоградской земле: храмы Царицына-Сталинграда-Волгограда. Волгоград, 2003, с. 26.',
+    '28':'Список лиц, незаконно репрессированных в 30–40-х гг. (по г. Ставрополю) // Вечерний Ставрополь. 1994. 28 мая. № 64–65 (789–790).',
+    '29':'http://www.evfrosinia.ru/index.php/news/1-2013-01-16-14-53-58/620-pd041115lizaprihoda.html',
+  },
+  '9': {
+    '1':'Отчество выявлено: ПКАГ на 1916/1917 годы. Астрахань, 1916, с. 141.',
+    '2':'ГАСО: ф. 135/1 д. 6938 (1912 г.). Сообщено И. И. Лежниной; СДВ, 1912, № 34–35, с. 18.',
+    '3':'СЕВ, 1887, № 14, с. 389.',
+    '4':'АЕВ, 1891, № 23, с. 287.',
+    '5':'АЕВ, 1898, № 14, с. 553.',
+    '6':'АЕВ, 1899, № 16, с. 768.',
+    '7':'АЕВ, 1902, № 13, с. 518.',
+    '8':'АЕВ, 1905, № 20, с. 834.',
+    '9':'Материкин А. В. Собор Александра Невского. Страницы истории первого царицынского кафедрального собора. Волгоград, 2004, с. 215.',
+    '10':'СЕВ, 1917, № 21, с. 738.',
+    '11':'АЕВ, 1908, № 20, с. 176.',
+    '12':'АЕВ, 1909, № 21, с. 236.',
+    '13':'АЕВ, 1913, № 9, с. 36.',
+    '14':'АЕВ, 1913, № 10, с. 44.',
+    '15':'АЕВ, 1914, № 11, с. 68.',
+    '16':'ПКАГ на 1916/1917 годы. Астрахань, 1916, сс. 74, 136, 141.',
+    '17':'АЕВ, 1918, № 8–9, с. 14.',
+    '18':'Из тьмы забвения: книга памяти жертв политических репрессий. 1918–1954. Т. 1. Астрахань, 2000, с. 278.',
+    '19':'Там же.',
+  },
+  '10': {
+    '1':'Серафим (Наумов), иеродиакон, Антонов Д. Д. Список репрессированных священнослужителей Волгоградской епархии // Мир Православия: сб. ст. Вып. 7 / сост.: Н. Д. Барабанов, О. А. Горбань. Волгоград, 2008, с. 324.',
+    '2':'АЕВ, 1898, № 15, с. 611.',
+    '3':'АЕВ, 1901, № 15, с. 604.',
+    '4':'АЕВ, 1901, № 16, с. 636.',
+    '5':'АЕВ, 1902, № 13, с. 517.',
+    '6':'АЕВ, 1902, № 16, с. 650.',
+    '7':'АЕВ, 1911, № 3, с. 14.',
+    '8':'АЕВ, 1911, № 7–8, с. 43.',
+    '9':'АЕВ, 1911, № 17, с. 153.',
+    '10':'АЕВ, 1913, № 4, с. 16.',
+    '11':'АЕВ, 1913, № 18, с. 85.',
+    '12':'АЕВ, 1913, № 34, с. 202.',
+    '13':'АЕВ, 1913, № 34, с. 203.',
+    '14':'АЕВ, 1917, № 8, с. 64.',
+    '15':'АЕВ, 1917, № 19, с. 159.',
+    '16':'Серафим (Наумов), иеродиакон, Антонов Д. Д. Список репрессированных священнослужителей Волгоградской епархии // Мир Православия: сб. ст. Вып. 7 / сост.: Н. Д. Барабанов, О. А. Горбань. Волгоград, 2008, с. 324.',
+  },
+  '11': {
+    '1':'АЕВ, 1900, № 13, с. 532.',
+    '2':'АЕВ, 1900, № 17, с. 731.',
+    '3':'АЕВ, 1902, № 20, с. 842.',
+    '4':'АЕВ, 1904, № 22, с. 960.',
+    '5':'АЕВ, 1905, № 2, с. 70.',
+    '6':'АЕВ, 1905, № 18, с. 751.',
+    '7':'АЕВ, 1909, № 6, с. 63.',
+    '8':'АЕВ, 1911, № 2, с. 6.',
+    '9':'АЕВ, 1911, № 21, с. 182.',
+    '10':'АЕВ, 1911, № 22, с. 187.',
+    '11':'АЕВ, 1913, № 10, с. 44.',
+    '12':'АЕВ, 1917, № 5, с. 35.',
+    '13':'АЕВ, 1918, № 8–9, с. 14.',
+    '14':'Из тьмы забвения: книга памяти жертв политических репрессий. 1918–1954. Т. 1. Астрахань, 2000, с. 310.',
+    '15':'Серафим (Наумов), иеродиакон, Антонов Д. Д. Список репрессированных священнослужителей Волгоградской епархии // Мир Православия: сб. ст. Вып. 7 / сост.: Н. Д. Барабанов, О. А. Горбань. Волгоград, 2008, с. 325; Иеромонах Климент (Наумов), Д. Д. Антонов. Список репрессированных священнослужителей Волгоградской епархии // Материалы к жизнеописаниям репрессированных священнослужителей Волгоградской епархии. Выпуск 1. Волгоград, 2011, с. 124–125.',
+    '16':'Из тьмы забвения: книга памяти жертв политических репрессий. 1918–1954. Т. 1. Астрахань, 2000, с. 310.',
+    '17':'В 1920 году в Царицынской губернии массовый характер приобрело обновление икон. То у одного в доме обновилась икона, то у другого. Люди звали священника домой служить молебен. Икон обновлялось так много, что священники Ленинского уезда не успевали служить молебны обновленным иконам. 26 декабря из села Солодовки до г. Царева в честь обновленных икон прошел крестный ход — люди несли обновившиеся у них иконы. Вскоре после этих событий, в начале 1921 года, была арестована и частично расстреляна большая группа духовенства. Не прекращавшееся массовое обновление икон заставляло власти прибегать ко все новым репрессиям.',
+  },
+  '12': {
+    '1':'АЕВ, 1911, № 11, с. 74–75.',
+    '2':'АЕВ, 1914, № 34, с. 235.',
+    '3':'АЕВ, 1915, № 20, с. 158. Ошибочно напечатано: Николай Повитухин.',
+    '4':'АЕВ, 1917, № 10, с. 80.',
+    '5':'АЕВ, 1917, № 16, с. 142.',
+    '6':'Очерки истории Астраханской епархии за 400 лет ее существования. Т. 2. Кн. 1. Очерки истории епархии за четвертое столетие ее существования с 1902 по 2002 год. Ростов-на-Дону, 2002, с. 137.',
+    '7':'Из тьмы забвения: Книга памяти жертв политических репрессий: 1918–1954. Т. 1. Астрахань, 2000, с. 328.',
+    '8':'Очерки истории Астраханской епархии за 400 лет ее существования. Т. 2. Кн. 1. Очерки истории епархии за четвертое столетие ее существования с 1902 по 2002 год. Ростов-на-Дону, 2002, с. 137.',
+  },
+  '13': {
+    '1':'Тамбовские епархиальные ведомости, 1889, № 14, с. 384.',
+    '2':'АЕВ, 1890, № 21, с. 727.',
+    '3':'АЕВ, 1898, № 11, с. 413.',
+    '4':'АЕВ, 1904, № 7, с. 273.',
+    '5':'АЕВ, 1910, № 7, с. 43.',
+    '6':'АЕВ, 1915, № 21–22, с. 168.',
+    '7':'АЕВ, 1916, № 15–16, с. 114.',
+    '8':'Иеромонах Климент (Наумов), Д. Д. Антонов. Список репрессированных священнослужителей Волгоградской епархии // Материалы к жизнеописаниям репрессированных священнослужителей Волгоградской епархии. Выпуск 1. Волгоград, 2011, с. 127. Реабилитирован по этому делу в 1989 г. В 1920 году в Царицынской губернии массовый характер приобрело обновление икон. То у одного в доме обновилась икона, то у другого. Люди звали священника домой служить молебен. Икон обновлялось так много, что священники Ленинского уезда не успевали служить молебны обновленным иконам. 26 декабря из села Солодовки до г. Царева в честь обновленных икон прошел крестный ход — люди несли обновившиеся у них иконы. Вскоре после этих событий, в начале 1921 года, была арестована и частично расстреляна большая группа духовенства. Не прекращавшееся массовое обновление икон заставляло власти прибегать ко все новым репрессиям.',
+    '9':'В. Кутищев. Казненная вера // «Информбиржа news». Уральск. № 8–9, 2011; http://gorynych.gixx.ru/Gorynych/out/Kutichshev-Vera.htm.',
+    '10':'Сведения ДКНБ РК по Западно-Казахстанской обл.',
+    '11':'Архивное уголовное дело специального государственного архива ДВД ЗКО Республики Казахстан №2809. Ф. 18.',
+    '12':'Там же.',
+    '13':'Республика Казахстан, Департамент Внутренних Дел, Западно-Казахстанская область, Специальный Государственный архив (г. Уральск), ф. 18, д. 2809, архивная справка.',
+  },
+  '14': {
+    '1':'АЕВ, 1899, № 15, с. 713.',
+    '2':'АЕВ, 1900, № 22, с. 980.',
+    '3':'АЕВ, 1901, № 16, с. 636.',
+    '4':'АЕВ, 1903, № 11, с. 469–470.',
+    '5':'АЕВ, 1906, № 20, с. 970.',
+    '6':'АЕВ, 1907, № 20, с. 878.',
+    '7':'АЕВ, 1907, № 22, с. 973.',
+    '8':'АЕВ, 1908, № 8, с. 59.',
+    '9':'АЕВ, 1910, № 8, с. 42.',
+    '10':'АЕВ, 1910, № 8, с. 816–818.',
+    '11':'Там же, с. 817.',
+    '12':'13.03.1919 председатель Заплавинской комиссии по отделению церкви от государства Дохнюк изъял у совета по строительству нового храма 4 вкладные книжки на сумму 26621 рубль 41 копейку, собранные в виде добровольных пожертвований верующих (Очерки истории Астраханской епархии за 400 лет ее существования. Т. 2. Кн. 1. Очерки истории епархии за четвертое столетие ее существования с 1902 по 2002 год. Ростов-на-Дону, 2002, с. 88).',
+    '13':'АЕВ, 1913, № 1, с. 3.',
+    '14':'АЕВ, 1916, № 15–16, с. 114.',
+    '15':'Серафим (Наумов), иеродиакон, Антонов Д. Д. Список репрессированных священнослужителей Волгоградской епархии // Мир Православия: сб. ст. Вып. 7 / сост.: Н. Д. Барабанов, О. А. Горбань. Волгоград, 2008, с. 329; Иеромонах Климент (Наумов), Д. Д. Антонов. Список репрессированных священнослужителей Волгоградской епархии // Материалы к жизнеописаниям репрессированных священнослужителей Волгоградской епархии. Выпуск 1. Волгоград, 2011, с. 128. В 1920 году в Царицынской губернии массовый характер приобрело обновление икон. То у одного в доме обновилась икона, то у другого. Люди звали священника домой служить молебен. Икон обновлялось так много, что священники Ленинского уезда не успевали служить молебны обновленным иконам. 26 декабря из села Солодовки до г. Царева в честь обновленных икон прошел крестный ход — люди несли обновившиеся у них иконы. Вскоре после этих событий, в начале 1921 года, была арестована и частично расстреляна большая группа духовенства. Не прекращавшееся массовое обновление икон заставляло власти прибегать ко все новым репрессиям.',
+    '16':'Супрун В. Судьба заплавинского дьякона // Отчий край: Литературно-художественный иллюстрированный журнал. 2009. № 3. С. 235.',
+    '17':'Книга памяти жертв политических репрессий Красноярского края. Т. 7: Р-С. Красноярск, 2009, с. 176.',
+  },
+  '15': {
+    '1':'СЕВ, 1894, № 13, с. 188.',
+    '2':'К сожалению, информации о перемещении в АЕВ не обнаружено. Приблизительная дата перемещения дана на основании перемещения предыдущего диакона и окончания размещения объявления о вакансии в АЕВ.',
+    '3':'АЕВ, 1905, № 22, с. 931.',
+    '4':'АЕВ, 1906, № 20, с. 970.',
+    '5':'АЕВ, 1908, № 21, с. 182.',
+    '6':'АЕВ, 1909, № 3, с. 27.',
+    '7':'АЕВ, 1909, № 20, с. 232.',
+    '8':'АЕВ, 1910, № 7, с. 43.',
+    '9':'АЕВ, 1910, № 23, с. 227.',
+    '10':'АЕВ, 1911, № 2, с. 6.',
+    '11':'АЕВ, 1911, № 7, с. 42.',
+    '12':'АЕВ, 1911, № 15, с. 160.',
+    '13':'АЕВ, 1914, № 12, с. 72.',
+    '14':'АЕВ, 1915, № 8, с. 57.',
+    '15':'АЕВ, 1915, № 19, с. 149.',
+    '16':'АЕВ, 1915, № 20, с. 159.',
+    '17':'ПКАГ на 1916/1917 годы. Астрахань, 1916, сс. 75, 166, 175.',
+    '18':'Из тьмы забвения: книга памяти жертв политических репрессий. 1918–1954. Т. 1. Астрахань, 2000, с. 383.',
+  },
+  '16': {
+    '1':'Тамбовские епархиальные ведомости, 1887, № 14, с. 313.',
+    '2':'АЕВ, 1909, № 13, с. 138.',
+    '3':'АЕВ, 1911, № 3, с. 14.',
+    '4':'АЕВ, 1911, № 19, с. 168.',
+    '5':'АЕВ, 1912, № 14, с. 64.',
+    '6':'АЕВ, 1915, № 12, с. 84.',
+    '7':'АЕВ, 1915, № 17, с. 131.',
+    '8':'АЕВ, 1915, № 18, с. 140.',
+    '9':'АЕВ, 1916, № 14, с. 88.',
+    '10':'АЕВ, 1916, № 28, с. 199.',
+    '11':'Очерки истории Астраханской епархии за 400 лет ее существования. Т. 2. Кн. 1. Очерки истории епархии за четвертое столетие ее существования с 1902 по 2002 год. Ростов-на-Дону, 2002, с. 192–193.',
+    '12':'Из тьмы забвения: книга памяти жертв политических репрессий. Т. 2: 1918–1954. Астрахань, 2003, с. 409.',
+  },
+  '17': {
+    '1':'АЕВ, 1900, № 13, с. 532.',
+    '2':'АЕВ, 1902, № 10, с. 385.',
+    '3':'АЕВ, 1903, № 19, с. 960.',
+    '4':'АЕВ, 1907, № 21, с. 930.',
+    '5':'АЕВ, 1908, № 2, с. 10.',
+    '6':'АЕВ, 1912, № 1, с. 3.',
+    '7':'АЕВ, 1912, № 8, с. 37.',
+    '8':'АЕВ, 1913, № 34, с. 203.',
+    '9':'АЕВ, 1916, № 15–16, с. 114.',
+    '10':'АЕВ, 1916, № 21, с. 162.',
+    '11':'АЕВ, 1918, № 8–9, с. 14.',
+    '12':'Из тьмы забвения: Книга памяти жертв политических репрессий: 1918–1954. Т. 1. Астрахань, 2000, с. 444.',
+  },
+  '18': {
+    '1':'В формулярном списке Иоанна Ширшаева его рукой выведено, что их фамилия Ширшаевы и отца звали Иоаким (ГААО, ф. 599, оп. 1, д. 152, л. 222).',
+    '2':'В АЕВ фамилия обоих братьев псаломщиков, а затем диаконов печаталась как Ширшаев, такой мы ее и признаем в данной биографии, кроме случаев в советское время, когда фамилию чаще писали как Шершаев, а отчество писали как Акинфович.',
+    '3':'АЕВ, 1894, № 12, с. 127.',
+    '4':'АЕВ, 1902, № 18, с. 742.',
+    '5':'Клировые ведомости о причтах церквей 1-го округа Астраханского уезда за 1909 год // ГААО, ф. 741, оп. 1/1, д. 20, л. 42об.',
+    '6':'АЕВ, 1907, № 5, с. 194.',
+    '7':'Первая дата: АЕВ, 1907, № 17, с. 770; вторая дата: Клировые ведомости о причтах церквей 1-го округа Астраханского уезда за 1909 год // ГААО, ф. 741, оп. 1/1, д. 20, л. 42об.',
+    '8':'Клировые ведомости о причтах церквей 1-го округа Астраханского уезда за 1909 год // ГААО, ф. 741, оп. 1/1, д. 20, л. 42об.',
+    '9':'АЕВ, 1909, № 20, с. 232.',
+    '10':'Там же.',
+    '11':'АЕВ, 1912, № 20–21, с. 180.',
+    '12':'АЕВ, 1912, № 27, с. 220–221.',
+    '13':'АЕВ, 1916, № 11–12, с. 64.',
+    '14':'Материал переработан по информации: http://kuz1.pstbi.ccas.ru/bin/db.exe/docum/ans/nm/?HYZ9EJxGHoxITYZCF2JMTcCid61UdS5Wc5slCH6pTcGZeu-yPn*t9XAk** В 1920 году в Царицынской губернии массовый характер приобрело обновление икон. То у одного в доме обновилась икона, то у другого. Люди звали священника домой служить молебен. Икон обновлялось так много, что священники Ленинского уезда не успевали служить молебны обновленным иконам. 26 декабря из села Солодовки до г. Царева в честь обновленных икон прошел крестный ход — люди несли обновившиеся у них иконы. Вскоре после этих событий, в начале 1921 года, была арестована и частично расстреляна большая группа духовенства. Не прекращавшееся массовое обновление икон заставляло власти прибегать ко все новым репрессиям.',
+    '15':'Из тьмы забвения: Книга памяти жертв политических репрессий. 1918–1954. Т. 2. Астрахань, 2003, с. 486–487.',
+  },
+  '19': {
+    '1':'ГААО, ф. 735, оп. 1, д. 38, л. 10об.; ГААО, ф. 735, оп. 1, д. 37, л. 116об.',
+    '2':'АЕВ, 1899, № 18, с. 855.',
+    '3':'АЕВ, 1899, № 22, с. 1076.',
+    '4':'АЕВ, 1900, № 6, с. 224.',
+    '5':'АЕВ, 1900, № 13, с. 526.',
+    '6':'ГААО, ф. 735, оп. 1, д. 38, л. 11об.; ГААО, ф. 735, оп. 1, д. 37, л. 116об.',
+    '7':'АЕВ, 1902, № 10, с. 385.',
+    '8':'АЕВ, 1905, № 24, с. 1036.',
+    '9':'АЕВ, 1907, № 20, с. 877.',
+    '10':'АЕВ, 1909, № 17, с. 183.',
+    '11':'АЕВ, 1909, № 19, с. 210.',
+    '12':'АЕВ, 1912, № 35–36, с. 283.',
+    '13':'АЕВ, 1913, № 32, с. 186.',
+    '14':'АЕВ, 1914, № 2, с. 12.',
+    '15':'АЕВ, 1916, № 15–16, с. 114.',
+    '16':'АЕВ, 1917, № 10, с. 81.',
+    '17':'http://martyrs.pstbi.ru/bin/db.exe/no_dbpath/docum/cnt/ans/nm1/?TYZCF2JMTdG6XbuTeyihuySZcW02f8XWs8Wd**',
+  },
+};
+
+const popup  = document.getElementById('fnPopup');
+const numEl  = document.getElementById('fnNum');
+const textEl = document.getElementById('fnText');
+const closeBtn = document.getElementById('fnClose');
+let activeRef = null;
+let hideTimer = null;
+
+function showPopup(ref) {
+  clearTimeout(hideTimer);
+  const p = ref.dataset.p, n = ref.dataset.n;
+  const text = FN[p] && FN[p][n] ? FN[p][n] : '—';
+  numEl.textContent  = 'Примечание ' + n;
+  textEl.textContent = text;
+  popup.hidden = false;
+  void popup.offsetHeight;
+  popup.classList.add('show');
+  positionPopup(ref);
+  if (activeRef) activeRef.classList.remove('active');
+  activeRef = ref;
+  ref.classList.add('active');
+}
+
+function startHide() {
+  clearTimeout(hideTimer);
+  hideTimer = setTimeout(() => {
+    popup.classList.remove('show');
+    popup.addEventListener('transitionend', () => { popup.hidden = true; }, { once: true });
+    if (activeRef) { activeRef.classList.remove('active'); activeRef = null; }
+  }, 180);
+}
+
+function positionPopup(ref) {
+  const r  = ref.getBoundingClientRect();
+  const pw = Math.min(340, window.innerWidth - 16);
+  popup.style.maxWidth = pw + 'px';
+  let left = r.left + r.width / 2 - pw / 2;
+  left = Math.max(8, Math.min(left, window.innerWidth - pw - 8));
+  popup.style.left = left + 'px';
+  popup.style.top  = (r.top - 200) + 'px';
+  requestAnimationFrame(() => {
+    const ph  = popup.offsetHeight;
+    const top = r.top >= ph + 12 ? r.top - ph - 8 : r.bottom + 8;
+    popup.style.top = top + 'px';
+  });
+}
+
+const isTouch = () => ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
+
+// Mobile bottom sheet
+const fnSheetOverlay = document.getElementById('fnSheetOverlay');
+const fnSheetNum     = document.getElementById('fnSheetNum');
+const fnSheetText    = document.getElementById('fnSheetText');
+
+function openSheet(p, n, text) {
+  fnSheetNum.textContent  = 'Примечание ' + n;
+  fnSheetText.textContent = text;
+  fnSheetOverlay.classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+function closeSheet() {
+  fnSheetOverlay.classList.remove('active');
+  document.body.style.overflow = '';
+}
+fnSheetOverlay.addEventListener('click', e => {
+  if (!e.target.closest('.fn-sheet')) closeSheet();
+});
+
+document.querySelectorAll('.fn').forEach(ref => {
+  if (isTouch()) {
+    ref.addEventListener('click', e => {
+      e.preventDefault();
+      e.stopPropagation();
+      const p = ref.dataset.p, n = ref.dataset.n;
+      const text = FN[p] && FN[p][n] ? FN[p][n] : '—';
+      openSheet(p, n, text);
+    });
+  } else {
+    ref.addEventListener('mouseenter', () => showPopup(ref));
+    ref.addEventListener('mouseleave', e => {
+      if (!popup.contains(e.relatedTarget)) startHide();
+    });
+  }
+});
+
+popup.addEventListener('mouseenter', () => clearTimeout(hideTimer));
+popup.addEventListener('mouseleave', () => startHide());
+
+closeBtn.addEventListener('click', e => { e.stopPropagation(); startHide(); });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { startHide(); closeSheet(); }
+});
+window.addEventListener('scroll', () => { if (activeRef && !popup.hidden) positionPopup(activeRef); }, { passive: true });
+
+// ── NAVIGATION ──
+
+// Sidebar: highlight active section via IntersectionObserver
+const sidebar      = document.querySelector('.nav-sidebar');
+const sidebarLinks = document.querySelectorAll('.nav-sidebar-item');
+const drawerLinks  = document.querySelectorAll('.nav-drawer-link');
+const sections     = document.querySelectorAll('.priest[id]');
+
+const setActive = (id) => {
+  [...sidebarLinks, ...drawerLinks].forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + id);
+  });
+};
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) setActive(entry.target.id);
+  });
+}, { rootMargin: '-30% 0px -60% 0px', threshold: 0 });
+
+sections.forEach(s => observer.observe(s));
+
+// Hide sidebar while hero is visible
+const heroObserver = new IntersectionObserver((entries) => {
+  sidebar.classList.toggle('hidden', entries[0].isIntersecting);
+}, { threshold: 0.05 });
+heroObserver.observe(document.querySelector('.hero'));
+
+// Mobile drawer toggle
+const navBtn    = document.getElementById('navBtn');
+const navOverlay = document.getElementById('navOverlay');
+const navDrawer = document.getElementById('navDrawer');
+const navClose  = document.getElementById('navDrawerClose');
+
+function openDrawer() { document.body.classList.add('nav-open'); }
+function closeDrawer() { document.body.classList.remove('nav-open'); }
+
+navBtn.addEventListener('click', openDrawer);
+navClose.addEventListener('click', closeDrawer);
+navOverlay.addEventListener('click', closeDrawer);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDrawer(); });
+
+drawerLinks.forEach(a => {
+  a.addEventListener('click', () => { closeDrawer(); });
+});
+</script>
+</body>
+</html>
